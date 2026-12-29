@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever With Me — Phase 1 screens (v4, final direction)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Noto+Serif+Gujarati:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* day */
+    --bg:#F7F2EB; --surface:#FFFDF9; --surface-2:#EFE8DE; --line:#E6DED3;
+    --text:#231F1B; --text-2:#655D54; --text-3:#9A9086; --outline:#8E857B;
+    --accent:#3D5A80; --accent-bg:#E3E9F1; --on-accent:#FFFFFF;          /* safety */
+    --warm:#B5674D; --warm-bg:#F6E7DE;                                   /* love */
+    --danger:#B3261E;
+    /* night */
+    --n-bg:#1A1614; --n-surface:#241F1C; --n-surface-2:#2D2723; --n-line:#3A332E;
+    --n-text:#EFE7DC; --n-text-2:#A99E90; --n-accent:#8D9FC8; --n-accent-bg:#2C3343; --candle:#E9B872;
+    --sans:Roboto,system-ui,"Segoe UI",Arial,sans-serif;
+    --serif:Literata,Georgia,serif;
+    --gu:"Noto Serif Gujarati",Literata,serif;
+    --hi:"Noto Serif Devanagari",Literata,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#ECE7E0;color:#2A2622;-webkit-font-smoothing:antialiased}
+  .page{max-width:1500px;margin:0 auto;padding:48px 40px 96px}
+
+  /* ---------- page ---------- */
+  .top{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding-bottom:30px;border-bottom:1px solid #D6CFC5}
+  .top h1{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;letter-spacing:-.01em}
+  .top .sub{font-size:15px;color:#5E574F;line-height:1.6;margin-top:14px;max-width:600px}
+  .took{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .took div{background:#F7F2EB;border-radius:14px;padding:16px}
+  .took b{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
+  .took span{display:block;font-size:13px;color:#5E574F;line-height:1.5}
+  .legend{display:flex;gap:22px;margin-top:22px;font-size:13.5px;color:#5E574F;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:7px}
+  section{margin-top:52px}
+  section > h2{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:4px}
+  section > p.d{font-size:14px;color:#6B635A;margin-bottom:20px;max-width:760px;line-height:1.5}
+  .row{display:flex;flex-wrap:wrap;gap:36px 32px}
+  .shot{width:340px}
+  .shot > .lbl{font-size:12.5px;color:#6B635A;margin:0 0 8px 4px}
+  .shot > .note{font-size:12.5px;color:#7A7168;margin:10px 4px 0;line-height:1.5}
+  .shot > .note b{font-weight:500;color:#4A433C}
+
+  /* ---------- phone ---------- */
+  .phone{width:340px;height:724px;border-radius:38px;padding:8px;background:#1E1B19;box-shadow:inset 0 0 0 1.5px #3B3633,0 22px 40px -24px rgba(60,40,20,.5)}
+  .screen{position:relative;height:100%;border-radius:31px;overflow:hidden;background:var(--bg);color:var(--text);display:flex;flex-direction:column;font-size:14px}
+  .screen.night{background:var(--n-bg);color:var(--n-text)}
+  .cam{position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#0B0B0B;z-index:50}
+  .sb{flex:none;height:32px;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0 24px;font-size:12.5px;font-weight:500}
+  .sb .r{display:flex;gap:4px;align-items:center}
+  .sb .ic{width:15px;height:15px}
+  .gest{flex:none;height:20px;display:flex;align-items:center;justify-content:center}
+  .gest i{width:108px;height:4px;border-radius:4px;background:#231F1B;opacity:.8}
+  .night .gest i{background:#EFE7DC;opacity:.6}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+  .pad{padding:0 20px}
+  .fill{flex:1;min-height:0}
+  .clip{overflow:hidden}
+
+  .ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ic.s{width:18px;height:18px}
+  .ic.xs{width:15px;height:15px}
+
+  .appbar{flex:none;height:56px;display:flex;align-items:center;padding:0 6px 0 4px;gap:2px}
+  .appbar .t{font-size:20px;margin-left:8px}
+  .appbar .sp{flex:1}
+  .ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-2);flex:none}
+  .night .ib{color:var(--n-text-2)}
+  .tbtn{font-size:14px;font-weight:500;color:var(--accent);padding:10px 14px}
+  .night .tbtn{color:var(--n-accent)}
+
+  h3.h{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.25;letter-spacing:-.005em}
+  .p{font-size:14.5px;line-height:1.5;color:var(--text-2)}
+  .night .p{color:var(--n-text-2)}
+  .cap{font-size:12px;color:var(--text-3)}
+  .night .cap{color:#857B70}
+  .serif{font-family:var(--serif)}
+  .gu{font-family:var(--gu)} .hi{font-family:var(--hi)}
+
+  .btn{height:48px;border-radius:24px;background:var(--accent);color:var(--on-accent);font-size:14.5px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn.text{background:none;color:var(--accent)}
+  .btn.outline{background:none;color:var(--accent);box-shadow:inset 0 0 0 1px var(--outline)}
+  .btn.dis{background:#E6DED3;color:#A69B8F}
+  .btn.sm{height:40px;border-radius:20px;padding:0 18px;font-size:14px;display:inline-flex}
+  .night .btn.outline{color:var(--candle);box-shadow:inset 0 0 0 1px #5A5048}
+  .fab{position:absolute;right:16px;bottom:16px;height:56px;min-width:56px;border-radius:16px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;font-weight:500;font-size:14.5px;box-shadow:0 4px 10px -3px rgba(40,50,70,.35);z-index:5}
+
+  .tf{position:relative;height:56px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline);display:flex;align-items:center;padding:0 16px;font-size:16px;gap:12px;background:var(--surface)}
+  .tf label{position:absolute;top:-8px;left:12px;padding:0 4px;background:linear-gradient(var(--bg) 50%,var(--surface) 50%);font-size:12px;color:var(--text-2)}
+  .tf.focus{box-shadow:inset 0 0 0 2px var(--accent)}
+  .tf.focus label{color:var(--accent)}
+  .tf.empty{color:var(--text-3)}
+  .tf .end{margin-left:auto;color:var(--text-2)}
+  .tf.area{height:auto;min-height:56px;align-items:flex-start;padding:16px;line-height:1.45}
+  .helper{font-size:12px;color:var(--text-2);margin:6px 16px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+  .helper .ic{color:var(--accent);margin-top:1px}
+  .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.18em;margin-left:1px;animation:blink 1s steps(1) infinite}
+  .night .caret{background:var(--candle)}
+  @keyframes blink{50%{opacity:0}}
+
+  .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--surface-2);font-size:11.5px;color:var(--text-2);white-space:nowrap}
+  .chip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline);font-size:13.5px;color:var(--text-2);background:var(--surface)}
+  .chip.on{background:var(--accent-bg);box-shadow:none;color:var(--accent);font-weight:500}
+
+  .li{display:flex;align-items:center;gap:14px;padding:12px 20px;min-height:56px}
+  .li .tx{flex:1;min-width:0}
+  .li .t1{font-size:15.5px}
+  .li .t2{font-size:13px;color:var(--text-2);margin-top:2px;line-height:1.4}
+  .night .li .t2{color:var(--n-text-2)}
+  .li .end{color:var(--text-3);font-size:13px}
+  .lead{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+  .lead.safe{background:var(--accent-bg);color:var(--accent)}
+  .lead.love{background:var(--warm-bg);color:var(--warm)}
+  .divider{height:1px;background:var(--line);margin:0 20px}
+  .night .divider{background:var(--n-line)}
+  .sec{font-size:13.5px;font-weight:500;color:var(--accent);padding:18px 20px 6px}
+  .night .sec{color:var(--n-accent)}
+  .ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .nav{flex:none;height:76px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:var(--surface-2)}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--text-2);width:64px}
+  .nav div span{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+  .nav div.on{color:var(--text);font-weight:500}
+  .nav div.on span{background:var(--accent-bg);color:var(--accent)}
+  .night .nav{background:var(--n-surface)}
+  .night .nav div{color:var(--n-text-2)}
+  .night .nav div.on{color:var(--n-text)}
+  .night .nav div.on span{background:var(--n-accent-bg);color:var(--n-accent)}
+
+  /* photos: blurred placeholders inside prints */
+  .ph{display:block}
+  .bh1{background:radial-gradient(at 22% 30%,#F4CF92 0,transparent 22%),radial-gradient(at 48% 34%,#F1C27F 0,transparent 18%),radial-gradient(at 76% 28%,#EDBE7E 0,transparent 20%),radial-gradient(at 50% 92%,#2B2430 0,transparent 62%),linear-gradient(#4D4360,#8B6466)}
+  .bh2{background:radial-gradient(at 50% 38%,#F3D6A8 0,transparent 42%),radial-gradient(at 18% 92%,#3A2E28 0,transparent 55%),radial-gradient(at 85% 85%,#4D5A40 0,transparent 35%),#6C5647}
+  .bh3{background:radial-gradient(at 50% 44%,#F7E4C2 0,transparent 16%),linear-gradient(#B8C6D3 0,#E3D2B5 47%,#6F8799 53%,#3F5567 100%)}
+  .bh4{background:radial-gradient(at 72% 22%,#F2EDDC 0,transparent 26%),linear-gradient(#D6DCC9 0,#A4B28F 55%,#6B7C5C 100%)}
+  .bh5{background:radial-gradient(ellipse 22% 19% at 50% 38%,#6E523F 0,#6E523F 60%,transparent 100%),radial-gradient(ellipse 60% 40% at 50% 105%,#86503F 0,#86503F 55%,transparent 100%),linear-gradient(#DCC7A7,#B0916F)}
+  .bh6{background:radial-gradient(at 26% 42%,#C98E69 0,transparent 30%),radial-gradient(at 66% 50%,#A06F5B 0,transparent 32%),radial-gradient(at 46% 90%,#5D4638 0,transparent 45%),linear-gradient(#E6D6C0,#A98E75)}
+  .bh7{background:radial-gradient(at 40% 62%,#E5B47F 0,transparent 36%),radial-gradient(at 80% 18%,#F3E4CA 0,transparent 34%),radial-gradient(at 10% 10%,#5E4A3B 0,transparent 40%),#8A6A52}
+  .bh8{background:radial-gradient(ellipse 16% 11% at 36% 34%,#5A4D41 0,transparent 100%),radial-gradient(ellipse 15% 10% at 64% 37%,#5E5045 0,transparent 100%),radial-gradient(ellipse 26% 30% at 36% 70%,#6B5A4B 0,transparent 100%),radial-gradient(ellipse 25% 28% at 64% 72%,#74624F 0,transparent 100%),linear-gradient(#D3C5AE,#A39179)}
+  .bh9{background:radial-gradient(at 70% 35%,#E9C9A0 0,transparent 30%),radial-gradient(at 30% 75%,#7A8C6B 0,transparent 40%),linear-gradient(#C6B8A0,#7D6B58)}
+  .print{background:#FFFEFB;padding:5px;border-radius:3px;box-shadow:0 1px 2px rgba(60,40,20,.16),0 8px 16px -10px rgba(60,40,20,.4)}
+  .print .ph{border-radius:1px}
+  .print.lg{padding:7px 7px 7px}
+  .av{border-radius:50%;flex:none}
+
+  /* their words */
+  .words{background:var(--surface);border-radius:16px;padding:16px 16px 14px 18px;box-shadow:0 1px 2px rgba(60,40,20,.06),inset 0 0 0 1px var(--line);position:relative}
+  .words::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--warm)}
+  .who{font-size:12.5px;color:var(--warm);font-weight:500;display:flex;align-items:center;gap:6px}
+
+  /* keyboard */
+  .kb{flex:none;background:#E9E6E1;padding:0 3px 6px}
+  .kb .sug{height:38px;display:flex;align-items:center;font-size:14.5px;color:#3C3833}
+  .kb .sug span{flex:1;text-align:center;border-right:1px solid #CFC9C1}
+  .kb .sug span:last-child{border:none}
+  .kr{display:flex;gap:5px;justify-content:center;margin-top:8px}
+  .k{flex:1;max-width:29px;height:40px;border-radius:6px;background:#FFF;display:flex;align-items:center;justify-content:center;font-size:18px;color:#202124;box-shadow:0 1px 0 rgba(0,0,0,.16)}
+  .k.f{background:#D6D1CA;max-width:44px;font-size:13px;flex:1.5}
+  .k.space{max-width:none;flex:5}
+  .k.go{background:var(--accent);color:#fff;max-width:44px;flex:1.5}
+  .kb.night{background:#201B18}
+  .kb.night .sug{color:#E6DED3}
+  .kb.night .sug span{border-color:#3E3631}
+  .kb.night .k{background:#3A332E;color:#EDE6DC;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+  .kb.night .k.f{background:#2B2521}
+  .kb.night .k.go{background:var(--candle);color:#241D16}
+  .np{flex:none;background:#E9E6E1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 6px}
+  .np div{height:50px;background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;color:#202124;box-shadow:0 1px 0 rgba(0,0,0,.14)}
+  .np div small{font-size:9.5px;color:#7A746D;letter-spacing:.08em;margin-top:-2px}
+  .np div.f{background:#D6D1CA}
+  .np div.go{background:var(--accent);color:#fff}
+
+  .otp{display:flex;gap:8px;margin-top:24px}
+  .otp div{flex:1;height:54px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .otp div.cur{box-shadow:inset 0 0 0 2px var(--accent)}
+  .otp div.cur::after{content:"";width:2px;height:24px;background:var(--accent);animation:blink 1s steps(1) infinite}
+
+  .tabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
+  .tabs div{flex:1;text-align:center;padding:14px 0 12px;font-size:14px;font-weight:500;color:var(--text-2);position:relative}
+  .tabs div.on{color:var(--accent)}
+  .tabs div.on::after{content:"";position:absolute;left:26%;right:26%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+
+  .scrim{position:absolute;inset:0;background:rgba(35,28,22,.4);z-index:10}
+  .night .scrim{background:rgba(0,0,0,.55)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;z-index:11;padding:10px 0 28px}
+  .night .sheet{background:var(--n-surface)}
+  .sheet .handle{width:32px;height:4px;border-radius:2px;background:#CBC3B8;margin:6px auto 14px}
+  .night .sheet .handle{background:#4A423B}
+  .dialog{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:28px;padding:24px 24px 14px;z-index:11}
+  .dialog h4{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:12px}
+  .dialog .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:18px}
+  .snack{position:absolute;left:12px;right:12px;bottom:88px;background:#2F2A26;color:#F3ECE3;border-radius:10px;padding:13px 14px;font-size:14px;display:flex;align-items:center;gap:10px;z-index:6;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+  .snack .ic{color:#B9C7E0}
+  .snack b{margin-left:auto;font-weight:500;color:#B9C7E0}
+
+  /* calm */
+  .glow{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(233,184,114,.42) 0,rgba(233,184,114,.14) 45%,transparent 70%);animation:br 8s ease-in-out infinite;position:absolute}
+  @keyframes br{0%,100%{transform:scale(.6);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+  .flame{animation:fl 3s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes fl{0%,100%{transform:scale(1)}35%{transform:scale(.96,1.04)}70%{transform:scale(1.03,.97)}}
+  .bl{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:var(--serif);font-size:19px}
+  .bl.i{animation:bi 8s ease-in-out infinite}.bl.o{animation:bo 8s ease-in-out infinite}
+  @keyframes bi{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+  @keyframes bo{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.glow,.flame,.bl,.caret,.otp div.cur::after{animation:none}.bl.o{opacity:0}}
+
+  .progress{height:4px;border-radius:2px;background:#DED5C9;overflow:hidden}
+  .progress i{display:block;height:100%;width:62%;background:var(--accent);border-radius:2px}
+  .safe-card{margin:4px 16px 0;padding:14px 16px;border-radius:16px;background:var(--accent-bg);display:flex;gap:12px;align-items:flex-start}
+  .safe-card .ic{color:var(--accent);margin-top:1px}
+
+  .notes{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid #D6CFC5;padding-top:26px}
+  .notes h3{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:10px}
+  .notes li{font-size:13.5px;color:#5E574F;line-height:1.55;margin:0 0 7px 16px}
+  .sw{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#5E574F;padding:4px 0}
+  .sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw span{margin-left:auto;font-size:12px;color:#8A8178}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M5 18c2.5-1 4-3 4-6V7H5v5h4M15 18c2.5-1 4-3 4-6V7h-4v5h4"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L5 19.5"/></symbol>
+  <symbol id="journal" viewBox="0 0 24 24"><path d="M6 3.5h9.5l3 3v14H6z"/><path d="M9 10h6.5M9 13.5h6.5M9 17h4"/></symbol>
+  <symbol id="calm" viewBox="0 0 24 24"><path d="M12 3.5c2 2.6 3 4.4 3 6a3 3 0 0 1-6 0c0-1.6 1-3.4 3-6z"/><path d="M9.5 14.5h5v6h-5z"/></symbol>
+  <symbol id="account" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2 3.4-3 5.5-3s4 1 5.5 3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M5.5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3.5a2 2 0 0 1-2 2A16 16 0 0 1 3.5 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="cloudoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.5 7.3A6 6 0 0 1 18 10a4 4 0 0 1 1.7 7.4M16.5 18H7a4.5 4.5 0 0 1-.9-8.9"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.5 0 2.6-1.4 3.6-3M14 8.5C15 7.6 16 7 17 7h3M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="logout" viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M3 21L21 3"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5M4.5 12a7.5 7.5 0 0 1 13-5M17.5 3v4h-4M6.5 21v-4h4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="sig" viewBox="0 0 24 24"><path d="M4 20h2v-4H4zM9 20h2v-8H9zM14 20h2V8h-2zM19 20h2V4h-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="bat" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="17" rx="2"/><rect x="9" y="9" width="6" height="9.5" rx=".8" fill="currentColor" stroke="none"/><path d="M10 2h4"/></symbol>
+  <symbol id="backspace" viewBox="0 0 24 24"><path d="M8 5h12v14H8l-5-7z"/><path d="M11 9l6 6M17 9l-6 6"/></symbol>
+  <symbol id="shift" viewBox="0 0 24 24"><path d="M12 4l7 8h-4v7H9v-7H5z"/></symbol>
+  <symbol id="enter" viewBox="0 0 24 24"><path d="M19 6v6H6M10 8l-4 4 4 4"/></symbol>
+  <radialGradient id="g-flame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".45" stop-color="#F7C86E"/><stop offset="1" stop-color="#D9822F"/></radialGradient>
+</svg>
+
+<div class="page">
+
+  <div class="top">
+    <div>
+      <h1>Forever With Me<br>Phase 1, final direction</h1>
+      <p class="sub">v4 brings the three earlier drafts together into one look for the whole app. It should feel like a real, dependable Android app that takes care of what you give it, and like somewhere warm to spend time with someone you love.</p>
+      <div class="legend">
+        <span><i style="background:#3D5A80"></i>Blue means safe: locks, privacy, actions</span>
+        <span><i style="background:#B5674D"></i>Warm means love: their words, their photos</span>
+        <span><i style="background:#E9B872"></i>Candle means night &amp; calm</span>
+      </div>
+    </div>
+    <div class="took">
+      <div><b>From v1</b><span>The calm mood, the dark mode for late nights, and the app’s original blue (#8D9FC8) at night.</span></div>
+      <div><b>From v2</b><span>Warm paper tones, photos shown as prints, their words in a serif, the candle in Calm, a note from you on the privacy screen.</span></div>
+      <div><b>From v3</b><span>Real Android structure, plain wording, keyboards shown open, empty and in-progress states, offline saving.</span></div>
+    </div>
+  </div>
+
+  <!-- ============ WELCOME ============ -->
+  <section>
+    <h2>Welcome</h2>
+    <p class="d">The first three screens should make one thing clear: this is a safe place to bring someone you love.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">1 · Welcome</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body pad">
+            <div style="position:relative;height:300px;margin-top:18px">
+              <div class="print lg" style="position:absolute;left:6px;top:24px;width:170px;transform:rotate(-3deg)"><span class="ph bh8" style="height:200px"></span></div>
+              <div class="print lg" style="position:absolute;right:4px;top:4px;width:136px;transform:rotate(2.5deg)"><span class="ph bh2" style="height:150px"></span></div>
+              <div class="print lg" style="position:absolute;right:22px;top:160px;width:124px;transform:rotate(-1.5deg)"><span class="ph bh3" style="height:110px"></span></div>
+            </div>
+            <div class="serif" style="font-size:29px;line-height:1.2;margin-top:18px;letter-spacing:-.01em">Some memories deserve a place to stay.</div>
+            <p class="p" style="margin-top:10px">Keep their words, their photos, and what you still want to tell them. Private, and yours.</p>
+            <div class="fill"></div>
+            <div class="btn">Get started</div>
+            <div class="btn text" style="margin:4px 0 2px">I already have an account</div>
+            <div class="cap" style="text-align:center;margin-bottom:10px;display:flex;justify-content:center;gap:6px;align-items:center"><svg class="ic xs" style="color:var(--accent)"><use href="#lock"/></svg>Free. No ads. Only you can see what you keep.</div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Your current opening line, set beside photo prints. The safety promise appears before anyone taps anything.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">2 · Intro (1 of 3)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="sp"></span><span class="tbtn">Skip</span></div>
+            <div style="margin:10px 20px 0;height:290px;border-radius:24px;background:var(--surface-2);position:relative;overflow:hidden">
+              <div class="words" style="position:absolute;left:20px;right:20px;top:34px">
+                <div class="who"><svg class="ic xs"><use href="#quote"/></svg>Kamla used to say</div>
+                <div class="gu" style="font-size:18px;line-height:1.55;margin-top:8px">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-size:13px;color:var(--text-2);margin-top:3px">Don’t worry, it will all be fine.</div>
+              </div>
+              <div class="words" style="position:absolute;left:44px;right:20px;top:178px;opacity:.92">
+                <div class="serif" style="font-size:16px">Call me when you reach.</div>
+                <div class="cap" style="margin-top:6px">Every trip, no matter how short</div>
+              </div>
+            </div>
+            <div class="pad" style="margin-top:28px">
+              <h3 class="h">Keep the things they used to say</h3>
+              <p class="p" style="margin-top:10px">In their words and their language, with a note on when they’d say it.</p>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div style="display:flex;gap:6px"><i style="width:18px;height:6px;border-radius:3px;background:var(--accent)"></i><i style="width:6px;height:6px;border-radius:3px;background:#D3CABE"></i><i style="width:6px;height:6px;border-radius:3px;background:#D3CABE"></i></div>
+              <div class="btn sm">Next</div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">The warm bar marks <b>their words</b> everywhere in the app. Pages 2 and 3 cover Memories and Journal.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">3 · Privacy promise</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="pad" style="margin-top:26px">
+              <div class="lead safe" style="width:48px;height:48px;border-radius:14px"><svg class="ic"><use href="#shield"/></svg></div>
+              <h3 class="h" style="margin-top:16px">Your memories are safe here</h3>
+            </div>
+            <div style="margin-top:8px">
+              <div class="li" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><div class="lead safe"><svg class="ic s"><use href="#lock"/></svg></div><div class="tx"><div class="t1">Encrypted when stored</div><div class="t2">If our database ever leaked, nothing in it could be read.</div></div></div>
+              <div class="li" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><div class="lead safe"><svg class="ic s"><use href="#ban"/></svg></div><div class="tx"><div class="t1">No ads, no selling data</div><div class="t2">What you write is only ever shown to you.</div></div></div>
+              <div class="li" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><div class="lead safe"><svg class="ic s"><use href="#download"/></svg></div><div class="tx"><div class="t1">Free, and always yours</div><div class="t2">Nothing goes behind a paywall. Export all of it any time.</div></div></div>
+              <div class="li" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><div class="lead safe"><svg class="ic s"><use href="#bot"/></svg></div><div class="tx"><div class="t1">No AI version of them</div><div class="t2">We will never make a chatbot that talks like them.</div></div></div>
+            </div>
+            <div class="pad" style="margin-top:6px">
+              <div style="background:var(--warm-bg);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+                <svg class="ic s" style="color:var(--warm);margin-top:1px"><use href="#heart"/></svg>
+                <div style="font-size:13px;line-height:1.45;color:#6A4A3C">I built this after losing someone too. I’ll look after what you keep here as if it were mine. <span style="font-family:var(--serif);font-style:italic">— [your name]</span></div>
+              </div>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="margin-bottom:12px"><div class="btn">Continue</div></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">The privacy promise in four short lines, plus one personal line from you. <b>Change the wording and the signature to your own.</b></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SIGN IN ============ -->
+  <section>
+    <h2>Sign in &amp; adding someone</h2>
+    <p class="d">Sign-in is quick, then you’re asked about the person. Their name is used from then on.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">4 · Email</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div></div>
+            <div class="pad">
+              <h3 class="h" style="margin-top:4px">Sign in or create an account</h3>
+              <p class="p" style="margin-top:8px">We’ll email you a 6-digit code. No password to remember.</p>
+              <div class="tf focus" style="margin-top:24px"><label>Email</label><span>you@example.com<span class="caret"></span></span></div>
+              <div class="helper"><svg class="ic xs"><use href="#lock"/></svg>Only used to sign you in. Stored encrypted.</div>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="margin-bottom:10px"><div class="btn">Send code</div></div>
+            <div class="kb">
+              <div class="sug"><span>you</span><span>@gmail.com</span><span>.com</span></div>
+              <div class="kr"><div class="k">q</div><div class="k">w</div><div class="k">e</div><div class="k">r</div><div class="k">t</div><div class="k">y</div><div class="k">u</div><div class="k">i</div><div class="k">o</div><div class="k">p</div></div>
+              <div class="kr" style="padding:0 14px"><div class="k">a</div><div class="k">s</div><div class="k">d</div><div class="k">f</div><div class="k">g</div><div class="k">h</div><div class="k">j</div><div class="k">k</div><div class="k">l</div></div>
+              <div class="kr"><div class="k f"><svg class="ic s"><use href="#shift"/></svg></div><div class="k">z</div><div class="k">x</div><div class="k">c</div><div class="k">v</div><div class="k">b</div><div class="k">n</div><div class="k">m</div><div class="k f"><svg class="ic s"><use href="#backspace"/></svg></div></div>
+              <div class="kr"><div class="k f">?123</div><div class="k">@</div><div class="k space"></div><div class="k">.</div><div class="k go"><svg class="ic s"><use href="#check"/></svg></div></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#E9E6E1"><i></i></div>
+        </div></div>
+        <div class="note">Every field that asks for something personal says why, right beneath it.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">5 · Code</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div></div>
+            <div class="pad">
+              <h3 class="h" style="margin-top:4px">Enter the code</h3>
+              <p class="p" style="margin-top:8px">Sent to yo•••@example.com. <span style="color:var(--accent);font-weight:500">Change</span></p>
+              <div class="otp"><div>4</div><div>8</div><div>2</div><div class="cur"></div><div></div><div></div></div>
+              <p class="cap" style="margin-top:14px;font-size:13px">Didn’t get it? Check spam, or resend in 0:42.</p>
+            </div>
+            <div class="fill"></div>
+            <div class="np">
+              <div>1</div><div>2<small>ABC</small></div><div>3<small>DEF</small></div>
+              <div>4<small>GHI</small></div><div>5<small>JKL</small></div><div>6<small>MNO</small></div>
+              <div>7<small>PQRS</small></div><div>8<small>TUV</small></div><div>9<small>WXYZ</small></div>
+              <div class="f"><svg class="ic"><use href="#backspace"/></svg></div><div>0</div><div class="go"><svg class="ic"><use href="#check"/></svg></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#E9E6E1"><i></i></div>
+        </div></div>
+        <div class="note">It continues by itself after the sixth digit. “Check spam” matters, because codes come from Gmail SMTP.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">6 · Who are you remembering?</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="sp"></span><span class="tbtn">Save</span></div>
+            <div class="pad">
+              <h3 class="h" style="margin-top:0">Who are you remembering?</h3>
+              <div style="display:flex;gap:16px;align-items:center;margin:18px 0 22px">
+                <div style="width:76px;height:88px;border-radius:4px;border:1.5px dashed #BDB3A6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-2);gap:4px;transform:rotate(-2deg);background:var(--surface)"><svg class="ic s"><use href="#camera"/></svg><span style="font-size:11px">Photo</span></div>
+                <p class="p" style="font-size:13.5px">A photo of them helps, but you can add one later.</p>
+              </div>
+              <div class="tf"><label>Their name</label>Kamla</div>
+              <div class="tf" style="margin-top:20px"><label>They were my</label>Grandmother<svg class="ic end"><use href="#down"/></svg></div>
+              <div style="font-size:12.5px;color:var(--text-2);margin:18px 0 8px">How should we refer to Kamla?</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on"><svg class="ic xs"><use href="#check"/></svg>By name</span><span class="chip">she/her</span><span class="chip">he/him</span><span class="chip">they/them</span></div>
+              <div class="tf empty" style="margin-top:22px;font-size:15px">Dates (optional)<svg class="ic end s"><use href="#cal"/></svg></div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Answers the pronoun question from v3. By default the app <b>always uses their name</b>, and pronouns are optional.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section>
+    <h2>Their page</h2>
+    <p class="d">Home is about them first: their photo, their name, something they used to say. The app’s own controls come after.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">7 · Home</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="sp"></span><div class="ib"><svg class="ic"><use href="#account"/></svg></div></div>
+            <div class="fill clip">
+              <div class="pad" style="display:flex;gap:16px;align-items:flex-end;margin-top:-6px">
+                <div class="print" style="transform:rotate(-2deg)"><span class="ph bh5" style="width:74px;height:88px"></span></div>
+                <div style="padding-bottom:4px">
+                  <div style="display:flex;align-items:center;gap:4px"><span class="serif" style="font-size:30px;line-height:1">Kamla</span><svg class="ic s" style="color:var(--text-2)"><use href="#down"/></svg></div>
+                  <div style="font-size:13.5px;color:var(--text-2);margin-top:6px">Grandmother · 1941–2025</div>
+                </div>
+              </div>
+              <div class="words" style="margin:20px 16px 0">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span class="who"><svg class="ic xs"><use href="#quote"/></svg>Kamla used to say</span><svg class="ic s" style="color:var(--text-3)"><use href="#shuffle"/></svg></div>
+                <div class="gu" style="font-size:19px;line-height:1.55;margin-top:8px">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-size:13.5px;color:var(--text-2);margin-top:3px">Don’t worry, it will all be fine.</div>
+              </div>
+              <div style="display:flex;gap:8px;padding:14px 16px 0">
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Saying</span>
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Photo</span>
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Letter</span>
+              </div>
+              <div style="font-size:14px;font-weight:500;padding:20px 20px 4px">Recently added</div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div class="print" style="padding:3px;flex:none"><span class="ph bh1" style="width:42px;height:42px"></span></div><div class="tx"><div class="t1">Diwali on the terrace</div><div class="t2">Photo · Oct 2019</div></div><span class="end">Today</span></div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div class="lead love" style="width:48px;height:48px;border-radius:10px"><svg class="ic s"><use href="#quote"/></svg></div><div class="tx"><div class="t1 hi ellip">पहले खाना खा ले, फिर बात करेंगे।</div><div class="t2">Saying · Hindi</div></div><span class="end">Mon</span></div>
+            </div>
+          </div>
+          <div class="nav"><div class="on"><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">Their portrait is a print, not a circle avatar. There are no counts or streaks anywhere.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">8 · Your people</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"></div>
+            <div class="pad" style="display:flex;gap:16px;align-items:flex-end;margin-top:-6px">
+              <div class="print" style="transform:rotate(-2deg)"><span class="ph bh5" style="width:74px;height:88px"></span></div>
+              <span class="serif" style="font-size:30px;padding-bottom:30px">Kamla</span>
+            </div>
+          </div>
+          <div class="scrim"></div>
+          <div class="sheet">
+            <div class="handle"></div>
+            <div style="font-size:16px;font-weight:500;padding:0 20px 6px">Your people</div>
+            <div class="li"><div class="print" style="padding:3px;flex:none"><span class="ph bh5" style="width:38px;height:44px"></span></div><div class="tx"><div class="t1">Kamla</div><div class="t2">Grandmother · 1941–2025</div></div><svg class="ic" style="color:var(--accent)"><use href="#check"/></svg></div>
+            <div class="li"><div class="print" style="padding:3px;flex:none"><span class="ph bh9" style="width:38px;height:44px"></span></div><div class="tx"><div class="t1">Arjun</div><div class="t2">Friend · 1990–2024</div></div></div>
+            <div class="divider" style="margin:6px 20px"></div>
+            <div class="li"><div class="lead safe"><svg class="ic s"><use href="#plus"/></svg></div><div class="tx"><div class="t1" style="color:var(--accent);font-weight:500">Add someone</div></div></div>
+          </div>
+          <div class="gest" style="background:var(--surface);position:relative;z-index:12"><i></i></div>
+        </div></div>
+        <div class="note">Each person has their own page. Prints, not initials.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SAYINGS ============ -->
+  <section>
+    <h2>Sayings</h2>
+    <p class="d">The signature feature. Their words get the serif and the warm bar; everything else stays plain.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">9 · Sayings, just after saving</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Things Kamla used to say</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div style="display:flex;gap:8px;padding:2px 16px 12px;overflow:hidden;flex:none"><span class="chip on">All 12</span><span class="chip">Gujarati 5</span><span class="chip">Hindi 4</span><span class="chip">English 3</span></div>
+            <div class="fill clip" style="padding:0 16px;display:flex;flex-direction:column;gap:10px">
+              <div class="words"><div class="hi" style="font-size:18px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।</div><div style="font-size:13.5px;color:var(--text-2);margin-top:3px">Eat first, then we’ll talk.</div><div class="cap" style="margin-top:8px">When I came home late · Hindi</div></div>
+              <div class="words"><div class="gu" style="font-size:18px;line-height:1.55">ચિંતા ના કર, બધું સારું થઈ જશે.</div><div style="font-size:13.5px;color:var(--text-2);margin-top:3px">Don’t worry, it will all be fine.</div><div class="cap" style="margin-top:8px">When I was worried · Gujarati</div></div>
+              <div class="words"><div class="serif" style="font-size:17px;line-height:1.45">Call me when you reach.</div><div class="cap" style="margin-top:8px">Every trip · English</div></div>
+            </div>
+            <div class="snack"><svg class="ic s"><use href="#lock"/></svg>Saved and encrypted.<b>Undo</b></div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div class="on"><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">Each save ends with a small confirmation, <b>“Saved and encrypted”</b>, with a lock icon. That moment is where people come to trust the app.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">10 · Add a saying</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="t">New saying</span><span class="sp"></span><span class="tbtn">Save</span></div>
+            <div class="pad">
+              <div class="tf area focus" style="margin-top:8px;min-height:110px"><label>What did Kamla say?</label><span class="hi" style="font-size:18px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।<span class="caret"></span></span></div>
+              <div class="helper">Write it exactly how Kamla said it. Spelling doesn’t matter.</div>
+              <div style="font-size:12.5px;color:var(--text-2);margin:18px 0 8px">Language</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Gujarati</span><span class="chip on"><svg class="ic xs"><use href="#check"/></svg>Hindi</span><span class="chip">English</span><span class="chip">Other</span></div>
+              <div class="tf" style="margin-top:24px;font-size:15px"><label>Meaning (optional)</label>Eat first, then we’ll talk.</div>
+              <div class="tf" style="margin-top:20px;font-size:15px"><label>When would Kamla say it?</label>Every time I came home late</div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">The helper text is reassuring: their exact wording matters more than correct spelling.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">11 · Sayings (empty, new person)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Things Arjun used to say</span></div>
+            <div class="fill pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px">
+              <div class="lead love" style="width:72px;height:72px"><svg class="ic"><use href="#quote"/></svg></div>
+              <div class="serif" style="font-size:20px;margin-top:20px">Nothing here yet</div>
+              <p class="p" style="margin-top:8px;max-width:250px">What’s something Arjun always used to say? Even one line is a good start.</p>
+              <div class="btn sm" style="margin-top:20px"><svg class="ic s"><use href="#plus"/></svg>Add a saying</div>
+            </div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div class="on"><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">Uses the name, not a pronoun. “Even one line is a good start” takes the pressure off.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ MEMORIES ============ -->
+  <section>
+    <h2>Memories</h2>
+    <p class="d">Grouped by year, like a phone’s photo gallery, but each photo is a print with its story underneath.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">12 · Memories</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Memories</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div class="fill clip" style="padding:0 16px">
+              <div style="font-size:14px;font-weight:500;padding:4px 4px 10px;display:flex;justify-content:space-between">2023<span class="cap" style="font-size:13px">2</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="print"><span class="ph bh4" style="height:112px"></span><div style="font-size:12.5px;padding:7px 3px 2px" class="ellip">Her village</div></div>
+                <div class="print"><span class="ph bh9" style="height:112px"></span><div style="font-size:12.5px;padding:7px 3px 2px" class="ellip">Last birthday</div></div>
+              </div>
+              <div style="font-size:14px;font-weight:500;padding:18px 4px 10px;display:flex;justify-content:space-between">2021<span class="cap" style="font-size:13px">3</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="print"><span class="ph bh2" style="height:112px"></span><div style="font-size:12.5px;padding:7px 3px 2px" class="ellip">Her kitchen window</div></div>
+                <div class="words" style="padding:12px 12px 12px 15px;border-radius:6px"><div class="serif" style="font-size:13.5px;line-height:1.4">She taught me to fold samosas. I still can’t do the corners.</div></div>
+              </div>
+              <div style="font-size:14px;font-weight:500;padding:18px 4px 10px;display:flex;justify-content:space-between">2019<span class="cap" style="font-size:13px">4</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="print"><span class="ph bh1" style="height:112px"></span></div>
+                <div class="print"><span class="ph bh6" style="height:112px"></span></div>
+              </div>
+            </div>
+            <div class="fab"><svg class="ic"><use href="#plus"/></svg></div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div class="on"><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">Prints sit straight, not tilted, so the page stays tidy. A memory without a photo uses the same warm bar as a saying.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">13 · Add a memory</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="t">New memory</span><span class="sp"></span><span class="tbtn">Save</span></div>
+            <div class="pad">
+              <div style="display:flex;gap:14px;align-items:flex-end;margin-top:4px">
+                <div class="print lg" style="transform:rotate(-2deg);flex:none"><span class="ph bh1" style="width:150px;height:150px"></span></div>
+                <div style="padding-bottom:6px">
+                  <div class="cap" style="line-height:1.5">Resized on your phone<br><span style="color:var(--text-2);font-size:13px">4.1 MB → 312 KB</span></div>
+                  <div style="color:var(--accent);font-weight:500;font-size:14px;margin-top:10px">Change photo</div>
+                </div>
+              </div>
+              <div class="tf area" style="margin-top:24px;font-size:15px"><label>The story behind it</label>Diwali on the terrace. She made everyone light a diya, even the neighbours’ kids.</div>
+              <div style="display:flex;gap:12px;margin-top:20px">
+                <div class="tf" style="flex:1;font-size:15px;padding:0 12px"><label>When</label>Oct 2019</div>
+                <div class="tf" style="flex:1.3;font-size:15px;padding:0 12px"><label>Where</label>Ahmedabad</div>
+              </div>
+              <div class="helper" style="margin-top:12px"><svg class="ic xs"><use href="#lock"/></svg>Photos up to 5 MB. Encrypted when stored. A month or year is enough for the date.</div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">The text box is labelled “The story behind it” rather than “Description”.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section>
+    <h2>Journal</h2>
+    <p class="d">The most private part of the app. By day it’s on paper; at night it switches to a warm, candlelit page.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">14 · Journal</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Journal</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div class="tabs"><div class="on">Letters to Kamla</div><div>Reflections</div></div>
+            <div class="fill clip">
+              <div style="display:flex;align-items:center;gap:8px;padding:11px 20px;font-size:12.5px;color:var(--accent);background:var(--accent-bg)"><svg class="ic xs"><use href="#lock"/></svg>Only you can read your journal. Never shared.</div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div class="serif" style="font-size:22px;line-height:1">30</div><div class="cap">Nov</div></div><div class="tx"><div class="t1 serif" style="font-size:16px">Dear Kamla, I made your dal today</div><div class="t2">It wasn’t the same, but the house smelled like Sunday mornings again.</div><span class="tag" style="margin-top:8px">Draft</span></div></div>
+              <div class="divider" style="margin-left:74px"></div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div class="serif" style="font-size:22px;line-height:1">14</div><div class="cap">Nov</div></div><div class="tx"><div class="t1 serif" style="font-size:16px">It’s been a year</div><div class="t2">I kept thinking you’d call to ask if I’d eaten.</div></div></div>
+              <div class="divider" style="margin-left:74px"></div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div class="serif" style="font-size:22px;line-height:1">20</div><div class="cap">Oct</div></div><div class="tx"><div class="t1 serif" style="font-size:16px">Happy Diwali, Ba</div><div class="t2">We lit one extra diya on the terrace.</div></div></div>
+            </div>
+            <div class="fab"><svg class="ic s"><use href="#edit"/></svg>Write</div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div class="on"><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">The privacy line is pinned in blue. Letter titles are in the serif, because you wrote them.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">15 · Writing at night (offline)</div>
+        <div class="phone"><div class="screen night">
+          <div class="cam"></div>
+          <div class="sb"><span>1:52</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div style="position:absolute;width:360px;height:360px;right:-180px;top:-170px;border-radius:50%;background:radial-gradient(circle,rgba(233,184,114,.16),transparent 62%);pointer-events:none"></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="sp"></span><div class="ib"><svg class="ic"><use href="#more"/></svg></div><span class="tbtn" style="color:var(--candle)">Done</span></div>
+            <div style="display:flex;align-items:center;gap:6px;padding:0 20px 10px;font-size:12px;color:var(--n-text-2)"><svg class="ic xs"><use href="#cloudoff"/></svg>Offline. Saved on this phone, will sync later.</div>
+            <div class="pad fill clip">
+              <div style="font-size:12.5px;color:var(--n-text-2)">Thu, 4 Dec · Letter to Kamla</div>
+              <div class="serif" style="font-size:17px;line-height:1.65;margin-top:14px">Dear Kamla,<br><br>I couldn’t sleep, so I made your dal. It wasn’t the same. I think you never told anyone the real amount of jeera. But the house smelled like Sunday mornings again.<br><br>I wanted to tell you<span class="caret"></span></div>
+            </div>
+            <div class="kb night">
+              <div class="sug"><span>that</span><span>about</span><span>how</span></div>
+              <div class="kr"><div class="k">q</div><div class="k">w</div><div class="k">e</div><div class="k">r</div><div class="k">t</div><div class="k">y</div><div class="k">u</div><div class="k">i</div><div class="k">o</div><div class="k">p</div></div>
+              <div class="kr" style="padding:0 14px"><div class="k">a</div><div class="k">s</div><div class="k">d</div><div class="k">f</div><div class="k">g</div><div class="k">h</div><div class="k">j</div><div class="k">k</div><div class="k">l</div></div>
+              <div class="kr"><div class="k f"><svg class="ic s"><use href="#shift"/></svg></div><div class="k">z</div><div class="k">x</div><div class="k">c</div><div class="k">v</div><div class="k">b</div><div class="k">n</div><div class="k">m</div><div class="k f"><svg class="ic s"><use href="#backspace"/></svg></div></div>
+              <div class="kr"><div class="k f">?123</div><div class="k">,</div><div class="k space"></div><div class="k">.</div><div class="k go"><svg class="ic s"><use href="#enter"/></svg></div></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#201B18"><i></i></div>
+        </div></div>
+        <div class="note">Night mode is warm dark brown with candle-coloured highlights, from v2. The offline note promises nothing is lost.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CALM ============ -->
+  <section>
+    <h2>Calm</h2>
+    <p class="d">Always shown as a night page. A small candle whose light grows and fades to breathe with, one of their sayings, and real people to call.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">16 · Calm</div>
+        <div class="phone"><div class="screen night">
+          <div class="cam"></div>
+          <div class="sb"><span>1:58</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Calm</span></div>
+            <div class="fill" style="display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div style="position:relative;width:260px;height:290px;display:flex;align-items:center;justify-content:center;margin-top:6px">
+                <div class="glow" style="top:10px"></div>
+                <svg width="46" height="120" viewBox="0 0 60 150" style="position:relative;margin-top:-10px">
+                  <g class="flame"><path d="M30 8c9 14 13 22 13 31a13 13 0 0 1-26 0c0-9 4-17 13-31z" fill="url(#g-flame)"/><path d="M30 26c4 6 6 10 6 14a6 6 0 0 1-12 0c0-4 2-8 6-14z" fill="#FFF8E6" opacity=".85"/></g>
+                  <path d="M30 52v8" stroke="#3a2e25" stroke-width="2"/>
+                  <rect x="16" y="60" width="28" height="88" rx="3" fill="#EDE2CC"/>
+                </svg>
+                <span class="bl i">Breathe in</span><span class="bl o">Breathe out</span>
+              </div>
+              <div class="words" style="background:var(--n-surface);box-shadow:none;margin:22px 20px 0;text-align:left;align-self:stretch">
+                <div class="who" style="color:var(--candle)"><svg class="ic xs"><use href="#quote"/></svg>Kamla used to say</div>
+                <div class="serif" style="font-size:17px;margin-top:6px">Call me when you reach.</div>
+              </div>
+              <div class="fill"></div>
+              <div class="btn outline sm" style="margin-bottom:16px"><svg class="ic s"><use href="#call"/></svg>Talk to someone</div>
+            </div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div class="on"><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--n-surface)"><i></i></div>
+        </div></div>
+        <div class="note">The glow animates here: 4 seconds in, 4 out. It starts by itself, with no timer or score.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">17 · Talk to someone</div>
+        <div class="phone"><div class="screen night">
+          <div class="cam"></div>
+          <div class="sb"><span>1:59</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Calm</span></div>
+          </div>
+          <div class="scrim"></div>
+          <div class="sheet">
+            <div class="handle"></div>
+            <div class="serif" style="font-size:22px;padding:0 20px">You don’t have to carry this alone.</div>
+            <p class="p" style="padding:6px 20px 4px;font-size:14px">Free and confidential. You don’t need to be in crisis to call.</p>
+            <div class="sec">India</div>
+            <div class="li"><div class="tx"><div class="t1">Tele-MANAS</div><div class="t2">14416 · 24 hours · many languages</div></div><div class="ib" style="background:var(--n-accent-bg);color:var(--n-accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="sec">Other countries</div>
+            <div class="li"><div class="tx"><div class="t1">988 Lifeline</div><div class="t2">US · 988 · call or text</div></div><div class="ib" style="background:var(--n-accent-bg);color:var(--n-accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="li"><div class="tx"><div class="t1">Samaritans</div><div class="t2">UK &amp; Ireland · 116 123</div></div><div class="ib" style="background:var(--n-accent-bg);color:var(--n-accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="cap" style="padding:8px 20px 0">In immediate danger? Call your local emergency number.</div>
+          </div>
+          <div class="gest" style="background:var(--n-surface);position:relative;z-index:12"><i></i></div>
+        </div></div>
+        <div class="note">A sheet over Calm, so you stay in the same quiet place. Numbers must be verified before launch.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section>
+    <h2>Settings &amp; your data</h2>
+    <p class="d">Safety is visible here: what’s encrypted, when it last synced, how to take everything with you, and an honest delete.</p>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">18 · Settings</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Settings</span></div>
+            <div class="fill clip">
+              <div class="safe-card"><svg class="ic"><use href="#shield"/></svg><div><div style="font-size:14.5px;font-weight:500;color:var(--accent)">Everything is encrypted</div><div style="font-size:12.5px;color:#4E6585;margin-top:3px">Last synced 2 minutes ago · <span style="text-decoration:underline">How it works</span></div></div></div>
+              <div class="sec">People</div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div class="print" style="padding:2px;flex:none"><span class="ph bh5" style="width:32px;height:36px"></span></div><div class="tx"><div class="t1">Kamla</div></div><svg class="ic s" style="color:var(--text-3)"><use href="#right"/></svg></div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div class="print" style="padding:2px;flex:none"><span class="ph bh9" style="width:32px;height:36px"></span></div><div class="tx"><div class="t1">Arjun</div></div><svg class="ic s" style="color:var(--text-3)"><use href="#right"/></svg></div>
+              <div class="sec">Your data</div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#download"/></svg><div class="tx"><div class="t1">Export everything</div><div class="t2">Free, any time</div></div></div>
+              <div class="sec">Account</div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#mail"/></svg><div class="tx"><div class="t1">you@example.com</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#logout"/></svg><div class="tx"><div class="t1">Sign out</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--danger)"><use href="#trash"/></svg><div class="tx"><div class="t1" style="color:var(--danger)">Delete account</div></div></div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">A blue status card at the top answers “is my stuff safe?” before you scroll.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">19 · Export (in progress)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Export everything</span></div>
+            <p class="p pad" style="margin-top:4px">One ZIP file with everything you’ve kept. It opens without this app, so it’s yours no matter what.</p>
+            <div style="margin-top:10px">
+              <div class="li" style="min-height:46px"><div class="tx"><div class="t1">People</div></div><span class="end">2</span></div>
+              <div class="li" style="min-height:46px"><div class="tx"><div class="t1">Sayings</div></div><span class="end">19</span></div>
+              <div class="li" style="min-height:46px"><div class="tx"><div class="t1">Memories &amp; photos</div></div><span class="end">31</span></div>
+              <div class="li" style="min-height:46px"><div class="tx"><div class="t1">Journal entries</div></div><span class="end">8</span></div>
+            </div>
+            <div style="margin:12px 20px 0;padding:16px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span>Preparing your export…</span><span style="color:var(--text-2)">62%</span></div>
+              <div class="progress" style="margin-top:12px"><i></i></div>
+              <div class="cap" style="margin-top:10px">You can leave this screen. We’ll notify you when it’s ready.</div>
+            </div>
+            <div class="fill"></div>
+            <div class="helper" style="margin:0 20px 12px"><svg class="ic xs" style="color:var(--text-2)"><use href="#lock"/></svg>The ZIP itself isn’t encrypted. Keep it somewhere safe.</div>
+            <div class="pad" style="margin-bottom:10px"><div class="btn dis">Preparing…</div></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">“It’s yours no matter what” is the free-forever promise in a single line.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">20 · Delete account</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Settings</span></div>
+            <div class="safe-card"><svg class="ic"><use href="#shield"/></svg><div style="font-size:14.5px;font-weight:500;color:var(--accent)">Everything is encrypted</div></div>
+          </div>
+          <div class="scrim"></div>
+          <div class="dialog">
+            <h4>Delete your account?</h4>
+            <p class="p" style="font-size:14px">This permanently deletes Kamla’s and Arjun’s pages: every saying, memory and journal entry. We can’t recover them afterwards.</p>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px;border-radius:12px;background:var(--accent-bg);color:var(--accent);font-size:13.5px;font-weight:500"><svg class="ic s"><use href="#download"/></svg>Export everything first</div>
+            <div class="tf empty" style="margin-top:16px">Type DELETE to confirm</div>
+            <div class="acts"><span class="tbtn">Keep my account</span><span class="tbtn" style="color:var(--danger);opacity:.45">Delete</span></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">“Keep my account” is the easy, friendly choice. Delete stays greyed out until DELETE is typed.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="notes">
+    <div>
+      <h3>How it shows love</h3>
+      <ul>
+        <li>Their photo, name and words come first on Home; the app’s controls come second.</li>
+        <li>Their words are always in a serif with a warm bar, in their own script.</li>
+        <li>Photos are shown as prints, the way people keep photos of family.</li>
+        <li>Their name is used everywhere, with optional pronouns.</li>
+        <li>Gentle prompts: “Even one line is a good start”, “The story behind it”.</li>
+        <li>Warm candlelit pages for nights and Calm.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How it shows safety</h3>
+      <ul>
+        <li>The promise comes before sign-up, with a personal note from you.</li>
+        <li>Each save confirms “Saved and encrypted”.</li>
+        <li>The journal banner says “Only you can read your journal. Never shared.”</li>
+        <li>Offline writing is never lost, and the app says so.</li>
+        <li>Settings opens with “Everything is encrypted” and the last sync time.</li>
+        <li>Export is free and always available; delete is honest and easy to cancel.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Palette &amp; type</h3>
+      <div class="sw"><i style="background:#F7F2EB"></i>Paper (day)<span>#F7F2EB</span></div>
+      <div class="sw"><i style="background:#231F1B"></i>Ink<span>#231F1B</span></div>
+      <div class="sw"><i style="background:#3D5A80"></i>Safe blue<span>#3D5A80</span></div>
+      <div class="sw"><i style="background:#B5674D"></i>Warm (their words)<span>#B5674D</span></div>
+      <div class="sw"><i style="background:#1A1614"></i>Night<span>#1A1614</span></div>
+      <div class="sw"><i style="background:#E9B872"></i>Candle<span>#E9B872</span></div>
+      <div class="sw"><i style="background:#8D9FC8"></i>Night blue (original)<span>#8D9FC8</span></div>
+      <p style="font-size:13.5px;color:#5E574F;line-height:1.55;margin-top:10px">Roboto for the interface. Literata for words written by you or by them. Noto Serif Gujarati and Devanagari for sayings in those scripts.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

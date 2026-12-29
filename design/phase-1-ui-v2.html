@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever With Me — Phase 1 UI · v2 Keepsake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EDE2; --paper-2:#EAE2D4; --card:#FBF7EF;
+    --ink:#2B2622; --ink-2:#5B5249; --faded:#978B7D;
+    --rule:rgba(43,38,34,.15);
+    --rust:#A4573A; --sage:#6F7A60; --seal:#8E2E29;
+    --night:#1C1815; --night-2:#27211C; --candle:#E9B872; --night-ink:#EEE4D4; --night-faded:#9A8D7D; --night-rule:rgba(238,228,212,.12);
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --gu:"Noto Serif Gujarati","Newsreader",serif;
+    --hi:"Noto Serif Devanagari","Newsreader",serif;
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--serif);color:var(--ink);background:#E0D8C9;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+  body::before{content:"";position:fixed;inset:0;background-image:var(--grain);opacity:.35;pointer-events:none;mix-blend-mode:multiply}
+  .page{position:relative;max-width:1480px;margin:0 auto;padding:64px 44px 110px}
+
+  /* ---------- Page chrome ---------- */
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faded)}
+  header.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:40px}
+  header.intro h1{font-weight:300;font-size:76px;line-height:.95;letter-spacing:-.025em;margin-top:18px}
+  header.intro h1 em{font-weight:300;color:var(--rust)}
+  header.intro p{font-size:18px;line-height:1.55;color:var(--ink-2)}
+  header.intro .changes{margin-top:18px;columns:2;column-gap:28px}
+  header.intro .changes div{break-inside:avoid;font-size:14.5px;color:var(--ink-2);padding:7px 0;border-top:1px solid var(--rule);line-height:1.45}
+  header.intro .changes b{font-weight:500;color:var(--ink)}
+
+  section.part{margin-top:84px}
+  .part-head{display:grid;grid-template-columns:90px 1fr 420px;align-items:baseline;gap:20px;margin-bottom:34px}
+  .part-head .num{font-style:italic;font-size:40px;color:var(--rust);font-weight:300}
+  .part-head h2{font-weight:400;font-size:38px;letter-spacing:-.015em}
+  .part-head p{font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+  .row{display:flex;flex-wrap:wrap;gap:46px 40px}
+  figure.plate{width:340px}
+  figure.plate figcaption{margin-top:18px;padding:0 4px;border-top:1px solid var(--rule);padding-top:12px}
+  figure.plate figcaption .mono{display:block;margin-bottom:6px}
+  figure.plate figcaption b{font-weight:500;font-size:17px;display:block}
+  figure.plate figcaption span{display:block;font-size:14.5px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+
+  /* ---------- Phone ---------- */
+  .phone{width:340px;height:724px;border-radius:52px;padding:9px;background:linear-gradient(150deg,#57504A,#2B2724 55%,#3B3632);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 2px 0 rgba(255,255,255,.25),0 50px 70px -36px rgba(50,35,20,.55),0 18px 30px -18px rgba(50,35,20,.4)}
+  .screen{position:relative;height:100%;border-radius:43px;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
+  .screen::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.5;mix-blend-mode:multiply;pointer-events:none;z-index:40}
+  .screen.night{background:var(--night);color:var(--night-ink)}
+  .screen.night::after{opacity:.22;mix-blend-mode:screen;filter:invert(1)}
+  .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:98px;height:29px;background:#0d0b0a;border-radius:20px;z-index:45}
+  .status{flex:none;height:48px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-family:-apple-system,"Segoe UI",sans-serif;font-size:13.5px;font-weight:600;position:relative;z-index:10}
+  .bat{width:23px;height:11px;border:1.3px solid currentColor;border-radius:3px;padding:1px;position:relative;opacity:.85}
+  .bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;background:currentColor;border-radius:1px}
+  .bat i{display:block;height:100%;width:70%;background:currentColor;border-radius:1px}
+  .homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:122px;height:4.5px;border-radius:4px;background:var(--ink);opacity:.55;z-index:30}
+  .night .homebar{background:var(--night-ink);opacity:.45}
+  .content{flex:1;min-height:0;padding:8px 26px 30px;display:flex;flex-direction:column;position:relative}
+  .content > *{flex-shrink:0}
+  .content > .grow,.content > .scroll{flex:1 1 auto;min-height:0}
+  .scroll{overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+
+  /* ---------- Type ---------- */
+  .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faded)}
+  .night .m{color:var(--night-faded)}
+  .t-xl{font-weight:300;font-size:42px;line-height:1;letter-spacing:-.025em}
+  .t-l{font-weight:400;font-size:33px;line-height:1.05;letter-spacing:-.02em}
+  .t-m{font-weight:400;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+  em.r{color:var(--rust);font-style:italic}
+  .p{font-size:16px;line-height:1.5;color:var(--ink-2)}
+  .night .p{color:var(--night-faded)}
+  .small{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .gu{font-family:var(--gu)} .hi{font-family:var(--hi)}
+  .rule{height:1px;background:var(--rule)}
+  .night .rule{background:var(--night-rule)}
+  .grow{flex:1}
+
+  /* ---------- Controls ---------- */
+  .btn{height:52px;border-radius:7px;background:var(--ink);color:var(--paper);font-size:17px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;letter-spacing:.005em}
+  .btn .arr{font-family:var(--mono);font-size:15px;opacity:.75}
+  .btn.off{background:#CFC6B7;color:#8A7F72}
+  .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+  .btn.red{background:var(--seal);color:#F6E9E4}
+  .link{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(164,87,58,.55);text-underline-offset:4px;text-decoration-thickness:1px}
+  .night .link{color:var(--candle);text-decoration-color:rgba(233,184,114,.4)}
+  .topbar{display:flex;align-items:center;height:40px;margin-bottom:6px;font-size:16px}
+  .topbar .back{font-size:16px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  .topbar .back::before{content:"‹";font-size:24px;line-height:0;margin-top:-3px}
+  .topbar .right{margin-left:auto;color:var(--rust);font-size:16px}
+  .night .topbar .back{color:var(--night-faded)}
+  .night .topbar .right{color:var(--candle)}
+  .field-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faded);margin:20px 0 4px}
+  .line-in{border-bottom:1px solid rgba(43,38,34,.35);padding:8px 0 9px;font-size:20px;color:var(--ink);min-height:44px}
+  .line-in.focus{border-bottom:1.5px solid var(--ink)}
+  .line-in .ph{color:#B1A698}
+  .caret{display:inline-block;width:1.5px;height:1.05em;background:var(--rust);vertical-align:-.15em;margin-left:1px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .words{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:17px;color:var(--faded)}
+  .words span.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rust);text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+  /* ---------- Seal ---------- */
+  .seal{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:rgba(255,232,222,.78);font-style:italic;font-size:19px;position:relative;
+    background:radial-gradient(circle at 38% 30%,#BE5A51 0%,#962F2A 45%,#6C1D19 100%);
+    box-shadow:0 1px 1px rgba(0,0,0,.25),0 4px 8px -3px rgba(80,20,15,.45),inset 0 0 0 4px rgba(0,0,0,.07),inset 0 0 0 5px rgba(255,255,255,.06)}
+  .seal::before{content:"";position:absolute;inset:-3px;border-radius:48% 52% 50% 47%/52% 46% 54% 48%;background:inherit;z-index:-1;filter:brightness(.9)}
+  .seal.sm{width:15px;height:15px;font-size:0;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+  .seal.sm::before{inset:-1.5px}
+  .sealed{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--faded);margin-top:14px;line-height:1.4}
+  .night .sealed{color:var(--night-faded)}
+
+  /* ---------- Tabs ---------- */
+  .tabs{flex:none;display:flex;justify-content:space-around;padding:14px 12px 32px;border-top:1px solid var(--rule);position:relative;z-index:4;background:var(--paper)}
+  .tabs span{font-size:14.5px;color:var(--faded);position:relative}
+  .tabs span.on{color:var(--ink)}
+  .tabs span.on::before{content:"";position:absolute;top:-15px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--rust);transform:translateX(-50%)}
+  .night .tabs{background:var(--night);border-color:var(--night-rule)}
+  .night .tabs span{color:#6E6458}
+  .night .tabs span.on{color:var(--night-ink)}
+  .night .tabs span.on::before{background:var(--candle)}
+
+  /* ---------- Paper objects ---------- */
+  .print{background:#FDFBF6;padding:7px 7px 8px;position:relative;box-shadow:0 1px 1px rgba(60,40,20,.12),0 12px 20px -12px rgba(60,40,20,.5)}
+  .print .img{display:block;overflow:hidden;background:#ccc}
+  .print .img svg{display:block;width:100%;height:100%;filter:sepia(.3) saturate(.78) contrast(.95) brightness(1.03)}
+  .print .cap{font-style:italic;font-size:13px;line-height:1.3;color:var(--ink-2);padding:8px 3px 2px}
+  .print .cap .m{display:block;font-style:normal;margin-top:3px;font-size:9.5px}
+  .tape{position:absolute;width:62px;height:19px;top:-9px;left:50%;transform:translateX(-50%) rotate(-4deg);background:rgba(226,214,186,.78);box-shadow:0 1px 1px rgba(60,40,20,.08);z-index:2}
+  .tape::before,.tape::after{content:"";position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(243,237,226,.9) 2px 4px)}
+  .tape::before{left:-2px}.tape::after{right:-2px}
+  .card{background:var(--card);box-shadow:0 1px 1px rgba(60,40,20,.08),0 10px 18px -14px rgba(60,40,20,.45);position:relative}
+  .index{background:linear-gradient(transparent 36px,rgba(164,87,58,.38) 36px,rgba(164,87,58,.38) 37px,transparent 37px),repeating-linear-gradient(transparent 0 25px,rgba(90,120,150,.10) 25px 26px) 0 37px/100% calc(100% - 37px) no-repeat,var(--card);padding:10px 16px 14px}
+  .index .hdr{display:flex;justify-content:space-between;height:26px;align-items:center}
+  .index .q{margin-top:12px}
+
+  .toc .item{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--rule)}
+  .toc .rn{font-style:italic;color:var(--rust);width:22px;font-size:16px;flex:none}
+  .toc .name{font-size:19px;letter-spacing:-.005em}
+  .toc .lead{flex:1;border-bottom:1.5px dotted rgba(43,38,34,.28);transform:translateY(-5px);min-width:10px}
+  .toc .n{font-family:var(--mono);font-size:11.5px;color:var(--faded)}
+  .toc .d{display:block;font-size:13.5px;color:var(--ink-2);font-style:italic;margin-top:2px}
+
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:26px 26px 0 0;padding:12px 26px 40px;z-index:8;box-shadow:0 -20px 40px -10px rgba(40,25,10,.25)}
+  .night .sheet{background:var(--night-2)}
+  .grab{width:38px;height:4px;border-radius:4px;background:rgba(43,38,34,.2);margin:0 auto 20px}
+  .night .grab{background:rgba(238,228,212,.18)}
+  .veil{position:absolute;inset:0;background:rgba(43,34,26,.45);z-index:7}
+  .night .veil{background:rgba(0,0,0,.5)}
+
+  .portrait{position:relative;background:#FDFBF6;padding:6px 6px 7px;box-shadow:0 1px 1px rgba(60,40,20,.12),0 10px 18px -10px rgba(60,40,20,.5)}
+  .portrait .face{display:block}
+
+  /* Breathing candle */
+  .glow{position:absolute;border-radius:50%;pointer-events:none}
+  .breathe-glow{width:250px;height:250px;background:radial-gradient(circle,rgba(233,184,114,.42),rgba(233,184,114,.10) 45%,transparent 70%);animation:breathe 8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.6);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+  .flame{animation:flicker 3s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(.96,1.04)}60%{transform:scale(1.03,.97)}}
+  .lbl{position:absolute;left:0;right:0;text-align:center;font-style:italic;font-size:22px}
+  .lbl.in{animation:lin 8s ease-in-out infinite}.lbl.out{animation:lout 8s ease-in-out infinite}
+  @keyframes lin{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+  @keyframes lout{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.breathe-glow,.flame,.lbl,.caret{animation:none}.lbl.out{opacity:0}}
+
+  /* Ledger rows */
+  .ledger .r{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16.5px}
+  .ledger .r .v{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--faded);text-align:right}
+  .ledger .h{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faded);margin:20px 0 2px}
+
+  .digits{display:flex;gap:10px;margin-top:28px}
+  .digits div{flex:1;height:62px;border-bottom:1.5px solid rgba(43,38,34,.35);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:38px;font-weight:300}
+  .digits div.cur{border-bottom-color:var(--ink)}
+  .digits div.cur::after{content:"";width:1.5px;height:34px;background:var(--rust);animation:blink 1.1s steps(1) infinite;margin-bottom:4px}
+
+  /* Notes */
+  .notes{margin-top:110px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+  .note{padding:26px 26px 10px 0;border-right:1px solid var(--rule);margin-right:26px}
+  .note:last-child{border-right:none}
+  .note h3{font-weight:400;font-size:26px;margin:10px 0 12px;letter-spacing:-.01em}
+  .note p,.note li{font-size:15px;line-height:1.55;color:var(--ink-2)}
+  .note ul{list-style:none}
+  .note li{padding:6px 0;border-bottom:1px solid var(--rule)}
+  .sw{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+  .sw i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw .mono{margin-left:auto}
+</style>
+</head>
+<body>
+
+<!-- Shared photo palettes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4060"/><stop offset=".65" stop-color="#7B5E6A"/><stop offset="1" stop-color="#B98365"/></linearGradient>
+    <linearGradient id="g-dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC796"/><stop offset=".6" stop-color="#D19A72"/><stop offset="1" stop-color="#8E6A62"/></linearGradient>
+    <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C6D2"/><stop offset=".5" stop-color="#E6D3B4"/><stop offset=".52" stop-color="#6E8798"/><stop offset="1" stop-color="#3E5466"/></linearGradient>
+    <linearGradient id="g-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A473C"/><stop offset="1" stop-color="#2F2622"/></linearGradient>
+    <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE0CF"/><stop offset="1" stop-color="#A9B596"/></linearGradient>
+    <linearGradient id="g-sitter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C3A2"/><stop offset="1" stop-color="#A88866"/></linearGradient>
+    <radialGradient id="g-bulb"><stop offset="0" stop-color="#FFE7B5"/><stop offset="1" stop-color="#FFE7B5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-flame" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".45" stop-color="#F7C86E"/><stop offset="1" stop-color="#D9822F"/></radialGradient>
+  </defs>
+  <symbol id="scene-portrait" viewBox="0 0 120 140"><rect width="120" height="140" fill="url(#g-sitter)"/><rect x="0" y="0" width="120" height="140" fill="#fff" opacity=".06"/><circle cx="60" cy="56" r="21" fill="#6E5440"/><path d="M38 52c0-16 10-26 22-26s22 10 22 26c-4-8-12-12-22-12s-18 4-22 12z" fill="#ECE6DA" opacity=".85"/><path d="M18 140c4-30 20-46 42-46s38 16 42 46z" fill="#7C4E3E"/><path d="M40 104c8 10 32 10 40 0l6 36H34z" fill="#C9A06A" opacity=".55"/></symbol>
+  <symbol id="scene-diwali" viewBox="0 0 150 150"><rect width="150" height="150" fill="url(#g-dusk)"/><path d="M0 112h40V86h30v26h20V76h35v36h25v38H0z" fill="#2A2228"/><path d="M0 62 Q75 88 150 57" stroke="#544250" fill="none"/><g fill="url(#g-bulb)"><circle cx="15" cy="66" r="8"/><circle cx="40" cy="73" r="8"/><circle cx="65" cy="76" r="8"/><circle cx="90" cy="73" r="8"/><circle cx="115" cy="67" r="8"/><circle cx="138" cy="60" r="8"/></g><g fill="#FFE7B5"><circle cx="15" cy="66" r="1.7"/><circle cx="40" cy="73" r="1.7"/><circle cx="65" cy="76" r="1.7"/><circle cx="90" cy="73" r="1.7"/><circle cx="115" cy="67" r="1.7"/><circle cx="138" cy="60" r="1.7"/></g></symbol>
+  <symbol id="scene-window" viewBox="0 0 150 130"><rect width="150" height="130" fill="url(#g-room)"/><rect x="38" y="18" width="74" height="72" rx="2" fill="url(#g-dawn)"/><path d="M75 18v72M38 54h74" stroke="#3E322C" stroke-width="3"/><path d="M26 94h98v7H26z" fill="#6A5446"/><path d="M52 94c0-15 4-21 8-25 1 6 0 12-2 16 3-6 8-9 12-9-4 4-6 10-6 18z" fill="#4E5C42"/><circle cx="96" cy="88" r="5" fill="#B9A58A"/></symbol>
+  <symbol id="scene-sea" viewBox="0 0 150 140"><rect width="150" height="140" fill="url(#g-sea)"/><circle cx="75" cy="66" r="13" fill="#F6E2BE" opacity=".95"/><path d="M20 86h30M80 98h45M35 112h40" stroke="#9AB0C0" stroke-width="1.2" opacity=".6" stroke-linecap="round"/></symbol>
+  <symbol id="scene-hill" viewBox="0 0 150 110"><rect width="150" height="110" fill="url(#g-hill)"/><path d="M0 75 Q40 50 80 70 T150 60V110H0z" fill="#8C9C7B"/><path d="M0 90 Q50 72 100 88 T150 82V110H0z" fill="#6E7F60"/><circle cx="118" cy="28" r="10" fill="#F4ECD8"/></symbol>
+</svg>
+
+<div class="page">
+
+  <header class="intro">
+    <div>
+      <div class="mono">Forever With Me · Phase 1 · UI v2 “Keepsake”</div>
+      <h1>A keepsake box,<br><em>not an app.</em></h1>
+    </div>
+    <div>
+      <p>The first version looked like every other modern app. This version borrows from the things people actually keep: photo prints, index cards, letters, a book’s contents page, and a wax seal for privacy. Daytime screens are paper. At night, the letter and the quiet corner switch to warm candlelit pages.</p>
+      <div class="changes">
+        <div><b>Typography over icons.</b> Almost no icons; words and spacing do the work.</div>
+        <div><b>Paper, not panels.</b> No glossy cards; prints, slips and ruled lines instead.</div>
+        <div><b>A seal means “private”.</b> One mark used everywhere instead of padlocks.</div>
+        <div><b>Their name, not pronouns.</b> “Things Kamla used to say”, never “he” or “she”.</div>
+        <div><b>Sentences instead of forms.</b> “This is a place for ___. Kamla was my ___.”</div>
+        <div><b>Warm night pages</b> for 2am, instead of a cold navy theme.</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ I. WELCOME ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">I.</span><h2>Welcome</h2><p>Opens like the first pages of a book: a title, a contents page, and a note from the person who made it.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="m" style="margin-top:22px">Forever With Me</div>
+            <div class="grow"></div>
+            <!-- sprig -->
+            <svg width="58" height="86" viewBox="0 0 58 86" fill="none" stroke="#6F7A60" stroke-width="1.2" stroke-linecap="round" style="margin-bottom:22px;opacity:.9">
+              <path d="M30 84C28 60 29 34 36 4"/>
+              <path d="M31 62c-8-2-15-8-18-16 8 1 15 7 18 16z" fill="#6F7A60" fill-opacity=".18"/>
+              <path d="M31 46c7-3 13-9 15-17-8 2-13 8-15 17z" fill="#6F7A60" fill-opacity=".18"/>
+              <path d="M33 30c-6-3-10-8-11-15 6 2 10 7 11 15z" fill="#6F7A60" fill-opacity=".18"/>
+              <path d="M35 16c4-3 7-7 7-12-4 2-6 6-7 12z" fill="#6F7A60" fill-opacity=".18"/>
+            </svg>
+            <div class="t-xl">Some memories<br>deserve a place<br><em class="r">to stay.</em></div>
+            <p class="p" style="margin-top:18px;max-width:270px">A private place for the people you’ve lost: their words, their moments, and what you still want to tell them.</p>
+            <div style="height:40px"></div>
+            <div class="btn">Begin <span class="arr">→</span></div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 01</span><b>Title page</b><span>Keeps the original line. A single pressed sprig, no gradients and no glow. It should feel like opening a book someone gave you.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="m" style="margin-top:22px">Contents</div>
+            <div class="t-l" style="margin-top:12px">What you’ll<br>find inside</div>
+            <div class="toc" style="margin-top:22px;border-top:1px solid var(--rule)">
+              <div class="item"><span class="rn">i</span><div style="flex:1"><div style="display:flex;align-items:baseline;gap:10px"><span class="name">Things they used to say</span></div><span class="d">In the language they said it</span></div></div>
+              <div class="item"><span class="rn">ii</span><div style="flex:1"><span class="name">A wall of moments</span><span class="d">Photographs, with the story on the back</span></div></div>
+              <div class="item"><span class="rn">iii</span><div style="flex:1"><span class="name">Letters</span><span class="d">To them, or to yourself. Only you read them.</span></div></div>
+              <div class="item"><span class="rn">iv</span><div style="flex:1"><span class="name">A quiet corner</span><span class="d">For when it gets heavy</span></div></div>
+            </div>
+            <div class="grow"></div>
+            <div class="btn">Continue <span class="arr">→</span></div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 02</span><b>Contents</b><span>Replaces the feature cards with a book’s contents page: roman numerals and italic descriptions. Calm, and readable at a glance.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen" style="background:var(--paper-2)">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content" style="padding-left:18px;padding-right:18px">
+            <div class="card" style="padding:22px 20px 20px;margin-top:8px;transform:rotate(-.6deg)">
+              <div class="m">A note before you begin</div>
+              <div class="t-m" style="margin-top:12px">This place is private.<br><em class="r">Here’s what that means.</em></div>
+              <div style="font-size:14.5px;line-height:1.5;color:var(--ink-2);margin-top:14px;display:flex;flex-direction:column;gap:9px">
+                <p>Everything you keep here is <b style="font-weight:500;color:var(--ink)">sealed</b> before it’s stored. Even if our database were stolen, it couldn’t be read.</p>
+                <p>There are no ads, and nothing about you is ever sold.</p>
+                <p>It’s free. Nothing you save will ever be locked behind a payment, and you can take all of it with you whenever you like.</p>
+                <p>No AI will ever pretend to be the person you lost.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:18px">
+                <div class="seal">f</div>
+                <div style="font-style:italic;font-size:15px;color:var(--ink-2)">— the person who made this,<br>for their own reasons</div>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <div class="btn">I’m ready <span class="arr">→</span></div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 03</span><b>A note before you begin</b><span>The privacy promise written as a short letter and closed with a seal. Good place for you to sign with your own name and a line about why you built this.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ II. SIGN IN ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">II.</span><h2>Signing in &amp; whose place this is</h2><p>No boxes: just ruled lines to write on. Setting up their person is one sentence you fill in.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Back</span></div>
+            <div class="t-l" style="margin-top:30px">Your email,<br><em class="r">so only you</em><br>can open this.</div>
+            <div class="field-l" style="margin-top:34px">Email</div>
+            <div class="line-in focus">you@example.com<span class="caret"></span></div>
+            <p class="small" style="margin-top:14px">We’ll send a six-digit code. There’s no password to remember or lose.</p>
+            <div class="grow"></div>
+            <div class="btn">Send the code <span class="arr">→</span></div>
+            <div class="sealed"><span class="seal sm"></span>Your email is sealed too, and only used to sign you in.</div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 04</span><b>Email</b><span>Written on a line, like filling in the front of a notebook.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Back</span></div>
+            <div class="t-l" style="margin-top:30px">Check your inbox.</div>
+            <p class="p" style="margin-top:10px">We sent six digits to <span style="color:var(--ink)">yo•••@example.com</span>.</p>
+            <div class="digits"><div>4</div><div>8</div><div>2</div><div class="cur"></div><div></div><div></div></div>
+            <p class="small" style="margin-top:18px">The code works for 10 minutes. Didn’t arrive? <span class="link">Send again</span> <span class="m" style="font-size:10px">in 0:42</span></p>
+            <div class="grow"></div>
+            <div class="btn off">Continue <span class="arr">→</span></div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 05</span><b>The code</b><span>Large light numerals on underlines. Continue is greyed out until all six digits are in.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="m" style="margin-top:14px">Whose place is this?</div>
+            <div style="display:flex;gap:16px;align-items:flex-end;margin-top:18px">
+              <div style="width:86px;height:104px;border:1.5px dashed rgba(43,38,34,.3);display:flex;align-items:center;justify-content:center;text-align:center;font-style:italic;font-size:13px;color:var(--faded);transform:rotate(-2deg);line-height:1.3">add a<br>photograph</div>
+              <p class="small" style="font-style:italic;padding-bottom:4px">Optional. You can add one any time.</p>
+            </div>
+            <div style="font-size:23px;line-height:1.75;margin-top:24px;letter-spacing:-.01em">
+              This is a place for<br>
+              <span style="border-bottom:1.5px solid var(--ink);padding:0 6px 2px 0;display:inline-block;min-width:200px">Kamla<span class="caret"></span></span><br>
+              Kamla was my <span style="border-bottom:1px solid rgba(43,38,34,.35);color:var(--rust);font-style:italic;padding:0 4px;white-space:nowrap">grandmother&nbsp;▾</span>
+            </div>
+            <div style="font-size:18px;line-height:1.7;margin-top:12px;color:var(--faded)">
+              Born <span style="border-bottom:1px solid rgba(43,38,34,.25);display:inline-block;min-width:70px">&nbsp;</span> and passed <span style="border-bottom:1px solid rgba(43,38,34,.25);display:inline-block;min-width:70px">&nbsp;</span><br><span style="font-size:13.5px;font-style:italic">(only if you want to)</span>
+            </div>
+            <div class="grow"></div>
+            <div class="btn">Make Kamla’s place <span class="arr">→</span></div>
+            <p class="small" style="text-align:center;margin-top:12px;font-style:italic">You can add more people later.</p>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 06</span><b>Their person</b><span>The profile is one sentence you complete. The relationship list covers anyone, from mother to partner to friend. Dates are optional.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ III. HOME ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">III.</span><h2>Kamla’s page</h2><p>Home is the first page of their album: a taped print, their name, and something they used to say.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content" style="padding-bottom:0">
+            <div class="topbar"><span class="m">Forever With Me</span><span class="right" style="font-size:14px;color:var(--ink-2)">You</span></div>
+            <div style="display:flex;gap:18px;align-items:flex-end;margin-top:8px">
+              <div class="portrait" style="width:96px;transform:rotate(-3deg)"><span class="tape" style="width:46px;height:15px;top:-7px"></span><svg class="face" width="84" height="98" style="filter:sepia(.35) saturate(.75)"><use href="#scene-portrait"/></svg></div>
+              <div style="padding-bottom:2px">
+                <div style="font-weight:300;font-size:46px;line-height:.9;letter-spacing:-.03em">Kamla <span style="font-size:16px;color:var(--faded);vertical-align:middle">▾</span></div>
+                <div style="font-style:italic;color:var(--ink-2);font-size:15px;margin-top:8px">my grandmother</div>
+                <div class="m" style="margin-top:4px">1941 — 2025</div>
+              </div>
+            </div>
+            <div style="margin-top:24px;padding:16px 0 16px 16px;border-left:2px solid var(--rust)">
+              <div class="m" style="margin-bottom:8px">Something Kamla would say</div>
+              <div class="gu" style="font-size:20px;line-height:1.55">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+              <div style="font-style:italic;font-size:14.5px;color:var(--ink-2);margin-top:4px">Don’t worry, it will all be fine.</div>
+            </div>
+            <div class="toc" style="margin-top:14px;border-top:1px solid var(--rule)">
+              <div class="item"><span class="rn">i</span><span class="name">Things Kamla used to say</span><span class="lead"></span><span class="n">12</span></div>
+              <div class="item"><span class="rn">ii</span><span class="name">Moments</span><span class="lead"></span><span class="n">24</span></div>
+              <div class="item"><span class="rn">iii</span><span class="name">Letters</span><span class="lead"></span><span class="n">8</span></div>
+              <div class="item"><span class="rn">iv</span><span class="name">A quiet corner</span><span class="lead"></span><span class="n">—</span></div>
+            </div>
+            <div class="sealed" style="justify-content:center;margin-top:12px"><span class="seal sm"></span>Sealed &amp; saved · just now</div>
+          </div>
+          <div class="tabs"><span class="on">Home</span><span>Words</span><span>Moments</span><span>Letters</span><span>Quiet</span></div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 07</span><b>Home</b><span>One of their sayings, in the original script, opens the page. Sections are listed like a contents page with counts. The tab bar is words only.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="m">Forever With Me</span></div>
+            <div style="display:flex;gap:18px;align-items:flex-end;margin-top:8px">
+              <div class="portrait" style="width:96px;transform:rotate(-3deg)"><svg class="face" width="84" height="98"><use href="#scene-portrait"/></svg></div>
+              <div style="font-weight:300;font-size:46px;line-height:.9">Kamla</div>
+            </div>
+          </div>
+          <div class="veil"></div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="t-m">Your people</div>
+            <div style="margin-top:18px">
+              <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)">
+                <div class="portrait" style="width:48px;padding:3px 3px 4px;transform:rotate(-2deg)"><svg class="face" width="42" height="48"><use href="#scene-portrait"/></svg></div>
+                <div style="flex:1"><div style="font-size:20px">Kamla</div><div style="font-style:italic;font-size:14px;color:var(--ink-2)">grandmother</div></div>
+                <span style="color:var(--rust);font-size:13px;font-style:italic">open</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)">
+                <div class="portrait" style="width:48px;padding:3px 3px 4px;transform:rotate(2deg)"><svg width="42" height="48" style="display:block;filter:sepia(.3) saturate(.7)"><use href="#scene-sea"/></svg></div>
+                <div style="flex:1"><div style="font-size:20px">Arjun</div><div style="font-style:italic;font-size:14px;color:var(--ink-2)">friend</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;padding:14px 0">
+                <div style="width:48px;height:56px;border:1.5px dashed rgba(43,38,34,.3);display:flex;align-items:center;justify-content:center;color:var(--faded);font-size:20px">+</div>
+                <div><div style="font-size:18px" class="link">Make a place for someone else</div><div class="small" style="font-style:italic;margin-top:3px">Each person has their own page.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 08</span><b>Your people</b><span>Tap the name to switch. Each person is shown by their own small print, not an initial in a circle.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ IV. WORDS ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">IV.</span><h2>Things they used to say</h2><p>Each saying lives on an index card, in the script it was said in, with a note on when they’d say it.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content" style="padding-bottom:0">
+            <div class="topbar"><span class="right" style="font-size:15px">+ Add</span></div>
+            <div class="t-l">Things Kamla<br><em class="r">used to say</em></div>
+            <div class="words" style="margin:16px 0 18px;font-size:15.5px"><span class="on">all 12</span><span class="gu">ગુજરાતી</span><span class="hi">हिंदी</span><span>english</span></div>
+            <div class="scroll" style="padding:4px 2px 0">
+              <div class="card index" style="transform:rotate(-.7deg);margin-bottom:16px">
+                <div class="hdr"><span class="m">No. 01 · ગુજરાતી</span><span class="m">Kamla</span></div>
+                <div class="q gu" style="font-size:20px;line-height:1.55">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-style:italic;font-size:14px;color:var(--ink-2);margin-top:2px">Don’t worry, it will all be fine.</div>
+                <div class="m" style="margin-top:10px;text-transform:none;letter-spacing:.02em">when: whenever I was worried</div>
+              </div>
+              <div class="card index" style="transform:rotate(.6deg);margin-bottom:16px">
+                <div class="hdr"><span class="m">No. 02 · हिंदी</span><span class="m">Kamla</span></div>
+                <div class="q hi" style="font-size:20px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।</div>
+                <div style="font-style:italic;font-size:14px;color:var(--ink-2);margin-top:2px">Eat first, then we’ll talk.</div>
+                <div class="m" style="margin-top:10px;text-transform:none;letter-spacing:.02em">when: every time I came home late</div>
+              </div>
+              <div class="card index" style="transform:rotate(-.4deg)">
+                <div class="hdr"><span class="m">No. 03 · English</span><span class="m">Kamla</span></div>
+                <div class="q" style="font-size:23px;line-height:1.3">Call me when you reach.</div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs"><span>Home</span><span class="on">Words</span><span>Moments</span><span>Letters</span><span>Quiet</span></div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 09</span><b>The card box</b><span>Ruled index cards, numbered like a recipe box, each tilted very slightly. The filter is plain words, not chips.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Cancel</span></div>
+            <div class="t-m">What did Kamla say?</div>
+            <div class="card index" style="margin-top:16px;min-height:150px">
+              <div class="hdr"><span class="m">No. 13 · हिंदी</span><span class="m">new card</span></div>
+              <div class="q hi" style="font-size:21px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।<span class="caret"></span></div>
+            </div>
+            <div class="field-l">Said in</div>
+            <div class="words"><span class="gu">ગુજરાતી</span><span class="hi on">हिंदी</span><span>English</span><span style="font-style:italic">other…</span></div>
+            <div class="field-l">What it means <span style="text-transform:none;letter-spacing:0">(optional)</span></div>
+            <div class="line-in" style="font-size:17px;font-style:italic">Eat first, then we’ll talk.</div>
+            <div class="field-l">When would Kamla say it?</div>
+            <div class="line-in" style="font-size:17px">Every time I came home late</div>
+            <div class="grow"></div>
+            <div class="btn">Keep this card <span class="arr">→</span></div>
+            <div class="sealed"><span class="seal sm"></span>Kept exactly as written, and sealed.</div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 10</span><b>A new card</b><span>You write straight onto the card. The language option also switches the keyboard, and the original wording is never changed.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ V. MOMENTS ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">V.</span><h2>Moments</h2><p>Prints taped to a wall, a little uneven. Adding one means writing on the back of the photo.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen" style="background:var(--paper-2)">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content" style="padding-bottom:0;padding-left:20px;padding-right:20px">
+            <div class="topbar"><span class="right" style="font-size:15px">+ Add</span></div>
+            <div class="t-l" style="padding-left:4px">Moments</div>
+            <div class="m" style="margin:6px 0 18px 4px">24 with Kamla · 1962 — 2025</div>
+            <div class="scroll" style="position:relative;padding-top:10px">
+              <div class="print" style="position:absolute;left:0;top:10px;width:150px;transform:rotate(-3deg)"><span class="tape"></span><span class="img" style="height:136px"><svg viewBox="0 0 150 150" preserveAspectRatio="xMidYMid slice"><use href="#scene-diwali"/></svg></span><div class="cap">Diwali on the terrace<span class="m">Oct 2019</span></div></div>
+              <div class="print" style="position:absolute;right:0;top:0;width:132px;transform:rotate(2.5deg)"><span class="tape" style="transform:translateX(-50%) rotate(5deg)"></span><span class="img" style="height:112px"><svg viewBox="0 0 150 130" preserveAspectRatio="xMidYMid slice"><use href="#scene-window"/></svg></span><div class="cap">Her kitchen window<span class="m">2021</span></div></div>
+              <div class="card" style="position:absolute;right:6px;top:190px;width:126px;padding:14px 13px;transform:rotate(-1.5deg);background:#F7EFD9"><div style="font-style:italic;font-size:15.5px;line-height:1.35">She taught me to fold samosas. I still can’t get the corners right.</div><div class="m" style="margin-top:8px;font-size:9.5px">Summer 2014</div></div>
+              <div class="print" style="position:absolute;left:8px;top:232px;width:140px;transform:rotate(1.8deg)"><span class="tape" style="transform:translateX(-50%) rotate(-2deg)"></span><span class="img" style="height:120px"><svg viewBox="0 0 150 140" preserveAspectRatio="xMidYMid slice"><use href="#scene-sea"/></svg></span><div class="cap">Our trip to the sea<span class="m">Jan 2018 · Somnath</span></div></div>
+              <div class="print" style="position:absolute;right:2px;top:340px;width:136px;transform:rotate(-2.2deg)"><span class="tape"></span><span class="img" style="height:96px"><svg viewBox="0 0 150 110" preserveAspectRatio="xMidYMid slice"><use href="#scene-hill"/></svg></span><div class="cap">Her village<span class="m">Feb 2023</span></div></div>
+            </div>
+          </div>
+          <div class="tabs" style="background:var(--paper-2)"><span>Home</span><span>Words</span><span class="on">Moments</span><span>Letters</span><span>Quiet</span></div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 11</span><b>The wall</b><span>Prints with white borders and tape; a memory without a photo is a handwritten note pinned between them. Illustrations stand in for real photos.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Cancel</span></div>
+            <div style="position:relative;height:186px;margin-top:4px">
+              <div class="print" style="position:absolute;left:4px;top:8px;width:158px;transform:rotate(-4deg);z-index:1"><span class="img" style="height:150px"><svg viewBox="0 0 150 150" preserveAspectRatio="xMidYMid slice"><use href="#scene-diwali"/></svg></span></div>
+              <div style="position:absolute;right:0;top:44px;width:112px;z-index:2">
+                <div class="m" style="line-height:1.6">made smaller<br>on your phone</div>
+                <div style="font-family:var(--mono);font-size:12px;margin-top:4px;white-space:nowrap">4.1 MB → 312 KB</div>
+                <div class="small" style="font-style:italic;margin-top:8px"><span class="link">Choose another</span></div>
+              </div>
+            </div>
+            <div class="m" style="margin-top:6px">On the back</div>
+            <div class="card" style="margin-top:8px;padding:16px 16px 14px;background:#F8F2E6;background-image:repeating-linear-gradient(transparent 0 27px,rgba(43,38,34,.08) 27px 28px);background-position:0 10px">
+              <div style="font-style:italic;font-size:18px;line-height:28px;color:var(--ink)">Diwali on the terrace. Kamla made everyone light a diya, even the neighbours’ kids.<span class="caret"></span></div>
+              <div style="display:flex;gap:18px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-2)">
+                <span>Oct 2019</span><span>Ahmedabad</span>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <div class="btn">Pin it to the wall <span class="arr">→</span></div>
+            <div class="sealed"><span class="seal sm"></span>Up to 5 MB. Sent privately, sealed when stored.</div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 12</span><b>Writing on the back</b><span>The story, date and place are written on the back of the print. The size shrinking from 4.1 MB to 312 KB is shown, so the 5 MB limit never comes as a surprise.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ VI. LETTERS ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">VI.</span><h2>Letters</h2><p>Reflections for yourself and letters to them. At night, the page turns warm and dark, lit like a candle.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content" style="padding-bottom:0">
+            <div class="topbar"><span class="sealed" style="margin:0"><span class="seal sm"></span>Only you can read these</span><span class="right" style="font-size:15px">Write</span></div>
+            <div class="t-l" style="margin-top:6px">Letters</div>
+            <div class="words" style="margin:14px 0 6px;font-size:16px"><span class="on">to Kamla</span><span>to myself</span></div>
+            <div class="scroll">
+              <div style="padding:16px 0;border-bottom:1px solid var(--rule)"><div class="m">Sunday, the 30th of November</div><div style="font-size:20px;margin-top:6px;letter-spacing:-.01em">Dear Kamla, I made your dal today.</div><div class="small" style="margin-top:4px">It wasn’t the same, but the house smelled like Sunday mornings again…</div></div>
+              <div style="padding:16px 0;border-bottom:1px solid var(--rule)"><div class="m">Friday, the 14th of November</div><div style="font-size:20px;margin-top:6px;letter-spacing:-.01em">It’s been a year.</div><div class="small" style="margin-top:4px">I kept thinking you’d call to ask if I’d eaten. I did. Before we talked, like you said.</div></div>
+              <div style="padding:16px 0;border-bottom:1px solid var(--rule)"><div class="m">Monday, the 20th of October</div><div style="font-size:20px;margin-top:6px;letter-spacing:-.01em">Happy Diwali, Ba.</div><div class="small" style="margin-top:4px">We lit one extra diya on the terrace. Everyone knew who it was for.</div></div>
+              <div style="padding:16px 0"><div class="m">Wednesday, the 3rd of September</div><div style="font-size:20px;margin-top:6px">The mango tree flowered.</div></div>
+            </div>
+          </div>
+          <div class="tabs"><span>Home</span><span>Words</span><span>Moments</span><span class="on">Letters</span><span>Quiet</span></div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 13</span><b>The letter drawer</b><span>Dates are written out the way you’d write them on a letter. There are no streaks or word counts.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen night">
+          <div class="island"></div>
+          <div class="status"><span>1:52</span><span class="bat"><i></i></span></div>
+          <div class="glow" style="width:420px;height:420px;right:-210px;top:-200px;background:radial-gradient(circle,rgba(233,184,114,.20),transparent 62%)"></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Letters</span><span class="right">Done</span></div>
+            <div class="m" style="margin-top:14px">The 4th of December · 1:52 am</div>
+            <div class="grow" style="margin-top:18px;font-size:20px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,rgba(238,228,212,.07) 31px 32px);letter-spacing:-.003em">
+              Dear Kamla,<br><br>
+              I couldn’t sleep, so I made your dal. It wasn’t the same — I think you never told anyone the real amount of jeera — but the house smelled like Sunday mornings again.<br><br>
+              I wanted to tell you<span class="caret" style="background:var(--candle)"></span>
+            </div>
+            <div class="rule" style="margin-top:12px"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="m" style="text-transform:none;letter-spacing:.02em">Kept on this phone · syncs later</span>
+              <span class="seal sm"></span>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 14</span><b>Writing, at 1:52 am</b><span>Night mode is warm dark brown, not navy, with faint ruled lines. It saves as you type and works offline.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ VII. QUIET ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">VII.</span><h2>A quiet corner</h2><p>A candle whose light breathes slowly, one of their sayings, and people you can call. Always shown as a night page.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen night">
+          <div class="island"></div>
+          <div class="status"><span>1:58</span><span class="bat"><i></i></span></div>
+          <div class="content" style="align-items:center;text-align:center;padding-bottom:0">
+            <div class="m" style="margin-top:20px">A quiet corner</div>
+            <div style="position:relative;width:100%;height:330px;display:flex;align-items:center;justify-content:center;margin-top:10px">
+              <div class="glow breathe-glow" style="top:10px"></div>
+              <svg width="60" height="150" viewBox="0 0 60 150" style="position:relative;margin-top:60px">
+                <g class="flame"><path d="M30 8c9 14 13 22 13 31a13 13 0 0 1-26 0c0-9 4-17 13-31z" fill="url(#g-flame)"/><path d="M30 26c4 6 6 10 6 14a6 6 0 0 1-12 0c0-4 2-8 6-14z" fill="#FFF8E6" opacity=".85"/></g>
+                <path d="M30 52v8" stroke="#3a2e25" stroke-width="2"/>
+                <rect x="16" y="60" width="28" height="88" rx="2" fill="#EDE2CC"/>
+                <path d="M16 66c6 3 22 3 28 0" stroke="#D6C7AA" fill="none"/>
+              </svg>
+              <div class="lbl in" style="bottom:-6px">breathe in, slowly</div>
+              <div class="lbl out" style="bottom:-6px">and let it go</div>
+            </div>
+            <div style="margin-top:36px;font-style:italic;font-size:21px;line-height:1.35">“Call me when you reach.”</div>
+            <div class="m" style="margin-top:8px">— Kamla</div>
+            <div class="grow"></div>
+            <div style="font-size:15.5px;margin-bottom:16px"><span class="link">Talk to someone now</span></div>
+          </div>
+          <div class="tabs"><span>Home</span><span>Words</span><span>Moments</span><span>Letters</span><span class="on">Quiet</span></div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 15</span><b>Breathe with the light</b><span>The glow animates on this page: it swells for 4 seconds and fades for 4. There’s no Start button and no timer.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen night">
+          <div class="island"></div>
+          <div class="status"><span>1:59</span><span class="bat"><i></i></span></div>
+          <div class="content" style="align-items:center">
+            <div class="glow" style="width:240px;height:240px;top:120px;background:radial-gradient(circle,rgba(233,184,114,.25),transparent 65%)"></div>
+          </div>
+          <div class="veil"></div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="t-m" style="font-size:26px">You don’t have to<br><em style="color:var(--candle)">carry this alone.</em></div>
+            <p class="p" style="margin-top:8px;font-size:15px">Free and confidential. Someone will listen.</p>
+            <div style="margin-top:16px">
+              <div style="padding:13px 0;border-bottom:1px solid var(--night-rule)"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:19px">Tele-MANAS</span><span style="flex:1;border-bottom:1.5px dotted rgba(238,228,212,.22);transform:translateY(-5px)"></span><span class="link" style="font-family:var(--mono);font-size:15px">14416</span></div><div class="m" style="margin-top:3px">India · 24 hours · free</div></div>
+              <div style="padding:13px 0;border-bottom:1px solid var(--night-rule)"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:19px">988 Lifeline</span><span style="flex:1;border-bottom:1.5px dotted rgba(238,228,212,.22);transform:translateY(-5px)"></span><span class="link" style="font-family:var(--mono);font-size:15px">988</span></div><div class="m" style="margin-top:3px">United States · call or text</div></div>
+              <div style="padding:13px 0"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:19px">Samaritans</span><span style="flex:1;border-bottom:1.5px dotted rgba(238,228,212,.22);transform:translateY(-5px)"></span><span class="link" style="font-family:var(--mono);font-size:15px">116 123</span></div><div class="m" style="margin-top:3px">UK &amp; Ireland · 24 hours</div></div>
+            </div>
+            <p class="m" style="text-align:center;margin-top:14px;text-transform:none;letter-spacing:.02em">Shown for your region · <span class="link">other countries</span></p>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 16</span><b>People to call</b><span>Set like a phone book, with dotted leaders. Tapping a number calls it. Verify the numbers before launch.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ VIII. DATA ============ -->
+  <section class="part">
+    <div class="part-head"><span class="num">VIII.</span><h2>You &amp; what you’ve kept</h2><p>Settings as a simple ledger. Making a copy is always free, and deleting says plainly what it removes.</p></div>
+    <div class="row">
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Kamla</span></div>
+            <div class="t-l">You &amp; what<br>you’ve kept</div>
+            <div class="ledger" style="margin-top:6px">
+              <div class="h">People</div>
+              <div class="r">Kamla<span class="v">grandmother ›</span></div>
+              <div class="r">Arjun<span class="v">friend ›</span></div>
+              <div class="h">Privacy</div>
+              <div class="r"><span style="display:flex;align-items:center;gap:9px"><span class="seal sm"></span>Sealing</span><span class="v">always on</span></div>
+              <div class="r">How your things are kept safe<span class="v">›</span></div>
+              <div class="r">Sync<span class="v">up to date · 2 min ago</span></div>
+              <div class="h">Yours to take</div>
+              <div class="r">Make a copy of everything<span class="v" style="color:var(--rust)">free ›</span></div>
+              <div class="h">Account</div>
+              <div class="r">yo•••@example.com<span class="v">sign out</span></div>
+              <div class="r" style="color:var(--seal);border-bottom:none">Delete my account &amp; everything in it</div>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 17</span><b>The ledger</b><span>Plain rows with small labels and values. The seal marks that sealing is always on.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Back</span></div>
+            <div class="t-l" style="margin-top:14px">A copy of<br>everything,<br><em class="r">to keep.</em></div>
+            <p class="p" style="margin-top:12px">Yours, always free. It opens without this app.</p>
+            <div class="toc" style="margin-top:20px;border-top:1px solid var(--rule)">
+              <div class="item"><span class="name" style="font-size:17px">People</span><span class="lead"></span><span class="n">2</span></div>
+              <div class="item"><span class="name" style="font-size:17px">Things they used to say</span><span class="lead"></span><span class="n">19</span></div>
+              <div class="item"><span class="name" style="font-size:17px">Moments &amp; photographs</span><span class="lead"></span><span class="n">31</span></div>
+              <div class="item"><span class="name" style="font-size:17px">Letters</span><span class="lead"></span><span class="n">8</span></div>
+            </div>
+            <p class="small" style="margin-top:12px;font-style:italic">One .zip, with your words as readable files and your photos as images.</p>
+            <div class="grow"></div>
+            <div class="btn">Make my copy <span class="arr">↓</span></div>
+            <div class="sealed"><span class="seal sm" style="filter:grayscale(1) opacity(.55)"></span>Your copy isn’t sealed. Keep it somewhere safe.</div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 18</span><b>Make a copy</b><span>Listed like an inventory with counts. A greyed-out seal honestly shows that the copy isn’t sealed.</span></figcaption>
+      </figure>
+
+      <figure class="plate">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span class="bat"><i></i></span></div>
+          <div class="content">
+            <div class="topbar"><span class="back">Back</span></div>
+            <div class="t-l" style="margin-top:14px">Before you go.</div>
+            <p class="p" style="margin-top:14px;font-size:16.5px">Deleting your account removes Kamla’s and Arjun’s pages: every card, photograph and letter.</p>
+            <p class="p" style="margin-top:12px;font-size:16.5px">It also destroys the key that seals them, so nothing can be recovered afterwards, <em style="color:var(--ink)">not even by us</em>.</p>
+            <div style="margin-top:20px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:8px">
+              <span style="font-size:17px">Make a copy first?</span><span class="toc" style="flex:1"><span class="lead" style="display:block"></span></span><span class="link" style="font-size:15px">free →</span>
+            </div>
+            <div class="field-l" style="margin-top:22px">Type DELETE to confirm</div>
+            <div class="line-in"><span class="ph">DELETE</span></div>
+            <div class="grow"></div>
+            <div class="btn red">Delete everything <span class="arr">×</span></div>
+            <div class="btn line" style="margin-top:10px;justify-content:center">Keep my account</div>
+          </div>
+          <div class="homebar"></div>
+        </div></div>
+        <figcaption><span class="mono">Plate 19</span><b>Before you go</b><span>Required by the Play Store. Short, honest sentences, and the offer to make a copy comes first.</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ NOTES ============ -->
+  <section class="notes">
+    <div class="note">
+      <div class="mono">Palette</div>
+      <h3>Paper, ink &amp; candle</h3>
+      <div class="sw"><i style="background:#F3EDE2"></i>Paper<span class="mono">#F3EDE2</span></div>
+      <div class="sw"><i style="background:#2B2622"></i>Ink<span class="mono">#2B2622</span></div>
+      <div class="sw"><i style="background:#978B7D"></i>Faded<span class="mono">#978B7D</span></div>
+      <div class="sw"><i style="background:#A4573A"></i>Rust<span class="mono">#A4573A</span></div>
+      <div class="sw"><i style="background:#8E2E29"></i>Seal<span class="mono">#8E2E29</span></div>
+      <div class="sw"><i style="background:#1C1815"></i>Night<span class="mono">#1C1815</span></div>
+      <div class="sw"><i style="background:#E9B872"></i>Candle<span class="mono">#E9B872</span></div>
+    </div>
+    <div class="note">
+      <div class="mono">Type</div>
+      <h3>Three faces, one voice</h3>
+      <ul>
+        <li><span style="font-size:19px">Newsreader</span>: everything, from headings to buttons. A bookish serif with optical sizes.</li>
+        <li><span style="font-family:var(--mono);font-size:13px">IBM Plex Mono</span>: small labels like dates and counts, like an archive catalogue.</li>
+        <li><span class="gu">ગુજરાતી</span> / <span class="hi">हिंदी</span>: Noto Serif Gujarati and Devanagari, so every saying stays in its own script.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <div class="mono">Motifs</div>
+      <h3>Things people keep</h3>
+      <ul>
+        <li><b style="font-weight:500">Seal</b>: private, sealed when stored.</li>
+        <li><b style="font-weight:500">Print &amp; tape</b>: a moment.</li>
+        <li><b style="font-weight:500">Index card</b>: something they said.</li>
+        <li><b style="font-weight:500">Ruled paper</b>: a letter.</li>
+        <li><b style="font-weight:500">Candle</b>: the quiet corner and night pages.</li>
+        <li><b style="font-weight:500">Contents page</b>: how you find your way around.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <div class="mono">For the build</div>
+      <h3>Notes</h3>
+      <ul>
+        <li>Light mode becomes the default and the warm night palette replaces navy. Night can follow the system setting or the time of day.</li>
+        <li>Wording is accurate to the encryption design: the server seals data when it’s stored; nothing is encrypted on the phone.</li>
+        <li>Grain, tape and tilts are cheap in React Native (one image overlay and small rotations).</li>
+        <li>Plate 03 is a good place for your own name and a line about why you built this.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

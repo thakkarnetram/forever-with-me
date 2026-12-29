@@ -1,14 +1,14 @@
 import React from 'react';
-import Toast from 'react-native-toast-message';
+import {StatusBar} from 'react-native';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 import RootRouter from './src/navigation/RootRouter';
+import {colors} from './src/theme/theme';
 
-const App = () => {
-  return (
-      <>
-        <RootRouter />
-        <Toast />
-      </>
-  );
-};
+const App = () => (
+  <SafeAreaProvider>
+    <StatusBar barStyle="dark-content" backgroundColor={colors.paper} />
+    <RootRouter />
+  </SafeAreaProvider>
+);
 
 export default App;

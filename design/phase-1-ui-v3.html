@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever With Me — Phase 1 screens (v3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Noto+Serif+Gujarati:wght@400&family=Noto+Serif+Devanagari:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F5; --surface:#FFFFFF; --surface-2:#F2EFEA; --line:#E6E1DA;
+    --text:#1E1C19; --text-2:#625C54; --text-3:#968F86; --outline:#8F8880;
+    --accent:#3D5A80; --accent-bg:#E4EAF2; --on-accent:#FFFFFF;
+    --danger:#B3261E;
+    --d-bg:#161514; --d-surface:#211F1D; --d-surface-2:#2A2826; --d-line:#34312E;
+    --d-text:#ECE8E2; --d-text-2:#A69F95; --d-accent:#8D9FC8; --d-accent-bg:#2C3445;
+    --sans:Roboto,system-ui,"Segoe UI",Arial,sans-serif;
+    --serif:Literata,Georgia,serif;
+    --gu:"Noto Serif Gujarati",Literata,serif;
+    --hi:"Noto Serif Devanagari",Literata,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:#E9E9E7;color:#222;-webkit-font-smoothing:antialiased}
+  .page{max-width:1500px;margin:0 auto;padding:40px 40px 90px}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:22px;border-bottom:1px solid #D3D3D0}
+  .top h1{font-size:22px;font-weight:500}
+  .top p{font-size:14px;color:#666;margin-top:6px;max-width:720px;line-height:1.5}
+  .top .meta{font-size:13px;color:#777;text-align:right;line-height:1.6}
+  section{margin-top:44px}
+  section > h2{font-size:15px;font-weight:500;color:#444;margin-bottom:16px}
+  .row{display:flex;flex-wrap:wrap;gap:36px 32px}
+  .shot{width:340px}
+  .shot > .lbl{font-size:12.5px;color:#666;margin:0 0 8px 4px}
+  .shot > .note{font-size:12.5px;color:#777;margin:10px 4px 0;line-height:1.5}
+
+  /* phone */
+  .phone{width:340px;height:724px;border-radius:38px;padding:8px;background:#1C1C1C;box-shadow:inset 0 0 0 1.5px #3A3A3A,0 18px 36px -22px rgba(0,0,0,.45)}
+  .screen{position:relative;height:100%;border-radius:31px;overflow:hidden;background:var(--bg);color:var(--text);display:flex;flex-direction:column;font-size:14px}
+  .screen.dark{background:var(--d-bg);color:var(--d-text)}
+  .cam{position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#0B0B0B;z-index:50;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+  .sb{flex:none;height:32px;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0 24px;font-size:12.5px;font-weight:500}
+  .sb .ic{width:15px;height:15px}
+  .sb .r{display:flex;gap:4px;align-items:center}
+  .gest{flex:none;height:20px;display:flex;align-items:center;justify-content:center}
+  .gest i{width:108px;height:4px;border-radius:4px;background:#1E1C19;opacity:.85}
+  .dark .gest i{background:#ECE8E2;opacity:.7}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+  .pad{padding:0 20px}
+  .fill{flex:1;min-height:0}
+  .clip{overflow:hidden}
+
+  /* icons */
+  .ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ic.s{width:18px;height:18px}
+  .ic.xs{width:16px;height:16px}
+
+  /* app bar */
+  .appbar{flex:none;height:56px;display:flex;align-items:center;padding:0 6px 0 4px;gap:2px}
+  .appbar .t{font-size:20px;font-weight:400;margin-left:8px}
+  .appbar .sp{flex:1}
+  .ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-2)}
+  .dark .ib{color:var(--d-text-2)}
+  .tbtn{font-size:14px;font-weight:500;color:var(--accent);padding:10px 14px;letter-spacing:.01em}
+  .dark .tbtn{color:var(--d-accent)}
+  .large-title{font-size:28px;font-weight:400;padding:4px 20px 12px;letter-spacing:-.005em}
+
+  /* text */
+  h3.h{font-size:24px;font-weight:400;line-height:1.25;letter-spacing:-.005em}
+  .p{font-size:14.5px;line-height:1.5;color:var(--text-2)}
+  .dark .p{color:var(--d-text-2)}
+  .cap{font-size:12px;color:var(--text-3)}
+  .dark .cap{color:#7F786F}
+  .ov{font-size:12px;font-weight:500;color:var(--text-2);letter-spacing:.01em}
+  .serif{font-family:var(--serif)}
+  .gu{font-family:var(--gu)} .hi{font-family:var(--hi)}
+
+  /* buttons */
+  .btn{height:48px;border-radius:24px;background:var(--accent);color:var(--on-accent);font-size:14.5px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.01em}
+  .btn.tonal{background:var(--accent-bg);color:var(--accent)}
+  .btn.text{background:none;color:var(--accent)}
+  .btn.outline{background:none;color:var(--accent);box-shadow:inset 0 0 0 1px var(--outline)}
+  .btn.dis{background:#E3DFD9;color:#A39C93}
+  .btn.sm{height:40px;border-radius:20px;padding:0 18px;font-size:14px;display:inline-flex}
+  .dark .btn.outline{color:var(--d-accent);box-shadow:inset 0 0 0 1px #5A554F}
+  .fab{position:absolute;right:16px;bottom:96px;height:56px;min-width:56px;border-radius:16px;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;font-weight:500;font-size:14.5px;box-shadow:0 3px 8px -2px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12);z-index:5}
+
+  /* fields (M3 outlined) */
+  .tf{position:relative;height:56px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--outline);display:flex;align-items:center;padding:0 16px;font-size:16px;gap:12px}
+  .tf label{position:absolute;top:-8px;left:12px;padding:0 4px;background:var(--bg);font-size:12px;color:var(--text-2)}
+  .tf.focus{box-shadow:inset 0 0 0 2px var(--accent)}
+  .tf.focus label{color:var(--accent)}
+  .tf.empty{color:var(--text-3)}
+  .tf .end{margin-left:auto;color:var(--text-2)}
+  .tf.area{height:auto;min-height:56px;align-items:flex-start;padding:16px;line-height:1.45}
+  .helper{font-size:12px;color:var(--text-2);margin:4px 16px 0}
+  .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-.18em;margin-left:1px;animation:blink 1s steps(1) infinite}
+  .dark .caret{background:var(--d-accent)}
+  @keyframes blink{50%{opacity:0}}
+
+  /* chips, tags */
+  .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--surface-2);font-size:11.5px;color:var(--text-2)}
+  .chip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline);font-size:13.5px;color:var(--text-2)}
+  .chip.on{background:var(--accent-bg);box-shadow:none;color:var(--accent);font-weight:500}
+
+  /* list */
+  .li{display:flex;align-items:center;gap:14px;padding:12px 20px;min-height:56px}
+  .li .tx{flex:1;min-width:0}
+  .li .t1{font-size:15.5px;color:var(--text)}
+  .li .t2{font-size:13px;color:var(--text-2);margin-top:2px;line-height:1.4}
+  .li .end{color:var(--text-3);font-size:13px;display:flex;align-items:center;gap:4px}
+  .li .lead{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-2);flex:none}
+  .divider{height:1px;background:var(--line);margin:0 20px}
+  .sec{font-size:13.5px;font-weight:500;color:var(--accent);padding:18px 20px 6px}
+
+  /* bottom nav (M3) */
+  .nav{flex:none;height:76px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:var(--surface-2)}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--text-2);width:64px}
+  .nav div span{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+  .nav div.on{color:var(--text);font-weight:500}
+  .nav div.on span{background:var(--accent-bg);color:var(--accent)}
+  .dark .nav{background:var(--d-surface)}
+  .dark .nav div{color:var(--d-text-2)}
+  .dark .nav div.on{color:var(--d-text)}
+  .dark .nav div.on span{background:var(--d-accent-bg);color:var(--d-accent)}
+
+  /* photos (blurred placeholders, like a loading photo) */
+  .ph{background-color:#9A8A7C;display:block}
+  .bh1{background:radial-gradient(at 22% 30%,#F4CF92 0,transparent 22%),radial-gradient(at 48% 34%,#F1C27F 0,transparent 18%),radial-gradient(at 76% 28%,#EDBE7E 0,transparent 20%),radial-gradient(at 50% 92%,#2B2430 0,transparent 62%),linear-gradient(#4D4360,#8B6466)}
+  .bh2{background:radial-gradient(at 50% 38%,#F3D6A8 0,transparent 42%),radial-gradient(at 18% 92%,#3A2E28 0,transparent 55%),radial-gradient(at 85% 85%,#4D5A40 0,transparent 35%),#6C5647}
+  .bh3{background:radial-gradient(at 50% 44%,#F7E4C2 0,transparent 16%),linear-gradient(#B8C6D3 0,#E3D2B5 47%,#6F8799 53%,#3F5567 100%)}
+  .bh4{background:radial-gradient(at 72% 22%,#F2EDDC 0,transparent 26%),linear-gradient(#D6DCC9 0,#A4B28F 55%,#6B7C5C 100%)}
+  .bh5{background:radial-gradient(ellipse 22% 20% at 50% 40%,#6E523F 0,#6E523F 60%,transparent 100%),radial-gradient(ellipse 60% 40% at 50% 105%,#86503F 0,#86503F 55%,transparent 100%),linear-gradient(#DCC7A7,#B0916F)}
+  .bh6{background:radial-gradient(at 26% 42%,#C98E69 0,transparent 30%),radial-gradient(at 66% 50%,#A06F5B 0,transparent 32%),radial-gradient(at 46% 90%,#5D4638 0,transparent 45%),linear-gradient(#E6D6C0,#A98E75)}
+  .bh7{background:radial-gradient(at 40% 62%,#E5B47F 0,transparent 36%),radial-gradient(at 80% 18%,#F3E4CA 0,transparent 34%),radial-gradient(at 10% 10%,#5E4A3B 0,transparent 40%),#8A6A52}
+  .bh8{background:radial-gradient(ellipse 16% 11% at 36% 34%,#5A4D41 0,transparent 100%),radial-gradient(ellipse 15% 10% at 64% 37%,#5E5045 0,transparent 100%),radial-gradient(ellipse 26% 30% at 36% 70%,#6B5A4B 0,transparent 100%),radial-gradient(ellipse 25% 28% at 64% 72%,#74624F 0,transparent 100%),linear-gradient(#D3C5AE,#A39179)}
+  .bh9{background:radial-gradient(at 70% 35%,#E9C9A0 0,transparent 30%),radial-gradient(at 30% 75%,#7A8C6B 0,transparent 40%),linear-gradient(#C6B8A0,#7D6B58)}
+  .av{border-radius:50%;flex:none}
+
+  /* home */
+  .quote-card{margin:6px 16px 0;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:16px 16px 12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .grid3 > *{aspect-ratio:1/1}
+  .year{font-size:14px;font-weight:500;padding:16px 20px 8px;display:flex;justify-content:space-between}
+  .year span{font-weight:400;color:var(--text-3);font-size:13px}
+
+  /* keyboard */
+  .kb{flex:none;background:#E8EAED;padding:0 3px 6px}
+  .kb .sug{height:38px;display:flex;align-items:center;justify-content:space-around;font-size:14.5px;color:#3C4043}
+  .kb .sug span{flex:1;text-align:center;border-right:1px solid #CBCED3}
+  .kb .sug span:last-child{border:none}
+  .kr{display:flex;gap:5px;justify-content:center;margin-top:8px}
+  .k{flex:1;max-width:29px;height:40px;border-radius:6px;background:#FFF;display:flex;align-items:center;justify-content:center;font-size:18px;color:#202124;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .k.f{background:#D4D7DD;max-width:44px;font-size:13px;flex:1.5}
+  .k.space{max-width:none;flex:5}
+  .k.go{background:#3D5A80;color:#fff;max-width:44px;flex:1.5}
+  .kb.dark{background:#1F1F1F}
+  .kb.dark .sug{color:#E3E3E3}
+  .kb.dark .sug span{border-color:#444}
+  .kb.dark .k{background:#3B3B3B;color:#E8E8E8;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+  .kb.dark .k.f{background:#2B2B2B}
+  .kb.dark .k.go{background:#8D9FC8;color:#14171d}
+  .np{flex:none;background:#E8EAED;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 6px 8px}
+  .np div{height:50px;background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;color:#202124;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .np div small{font-size:9.5px;color:#777;letter-spacing:.08em;margin-top:-2px}
+  .np div.f{background:#D4D7DD}
+  .np div.go{background:#3D5A80;color:#fff}
+
+  /* otp */
+  .otp{display:flex;gap:8px;margin-top:24px}
+  .otp div{flex:1;height:54px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--outline);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .otp div.cur{box-shadow:inset 0 0 0 2px var(--accent)}
+  .otp div.cur::after{content:"";width:2px;height:24px;background:var(--accent);animation:blink 1s steps(1) infinite}
+
+  /* tabs (M3) */
+  .tabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
+  .tabs div{flex:1;text-align:center;padding:14px 0 12px;font-size:14px;font-weight:500;color:var(--text-2);position:relative}
+  .tabs div.on{color:var(--accent)}
+  .tabs div.on::after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}
+
+  /* overlays */
+  .scrim{position:absolute;inset:0;background:rgba(20,18,16,.38);z-index:10}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;z-index:11;padding:10px 0 28px}
+  .sheet .handle{width:32px;height:4px;border-radius:2px;background:#C9C4BD;margin:6px auto 14px}
+  .dialog{position:absolute;left:22px;right:22px;top:50%;transform:translateY(-50%);background:#F6F2EE;border-radius:28px;padding:24px 24px 14px;z-index:11}
+  .dialog h4{font-size:22px;font-weight:400;margin-bottom:14px}
+  .dialog .acts{display:flex;justify-content:flex-end;gap:4px;margin-top:20px}
+
+  /* calm */
+  .breath{width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(141,159,200,.65);background:rgba(141,159,200,.10);animation:br 8s ease-in-out infinite}
+  @keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+  .bl{position:absolute;font-size:18px;color:var(--d-text)}
+  .bl.i{animation:bi 8s ease-in-out infinite}.bl.o{animation:bo 8s ease-in-out infinite}
+  @keyframes bi{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+  @keyframes bo{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.breath,.bl,.caret,.otp div.cur::after{animation:none}.bl.o{opacity:0}}
+
+  .progress{height:4px;border-radius:2px;background:#DCD7D0;overflow:hidden}
+  .progress i{display:block;height:100%;width:62%;background:var(--accent);border-radius:2px}
+
+  .notes{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid #D3D3D0;padding-top:24px}
+  .notes h3{font-size:15px;font-weight:500;margin-bottom:10px}
+  .notes li{font-size:13.5px;color:#555;line-height:1.55;margin:0 0 6px 16px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M5 18c2.5-1 4-3 4-6V7H5v5h4M15 18c2.5-1 4-3 4-6V7h-4v5h4"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L5 19.5"/></symbol>
+  <symbol id="journal" viewBox="0 0 24 24"><path d="M6 3.5h9.5l3 3v14H6z"/><path d="M9 10h6.5M9 13.5h6.5M9 17h4"/></symbol>
+  <symbol id="calm" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></symbol>
+  <symbol id="account" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2 3.4-3 5.5-3s4 1 5.5 3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path d="M5.5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3.5a2 2 0 0 1-2 2A16 16 0 0 1 3.5 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="cloudoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.5 7.3A6 6 0 0 1 18 10a4 4 0 0 1 1.7 7.4M16.5 18H7a4.5 4.5 0 0 1-.9-8.9"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.5 0 2.6-1.4 3.6-3M14 8.5C15 7.6 16 7 17 7h3M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="logout" viewBox="0 0 24 24"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20M12 7.5c-1-3-5-4-5-1.5 0 1.5 3 1.5 5 1.5zM12 7.5c1-3 5-4 5-1.5 0 1.5-3 1.5-5 1.5z"/></symbol>
+  <symbol id="bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4.5V8M9.5 13h.01M14.5 13h.01M3 13v2M21 13v2"/><path d="M3 21L21 3"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5M4.5 12a7.5 7.5 0 0 1 13-5M17.5 3v4h-4M6.5 21v-4h4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0" /><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="sig" viewBox="0 0 24 24"><path d="M4 20h2v-4H4zM9 20h2v-8H9zM14 20h2V8h-2zM19 20h2V4h-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="bat" viewBox="0 0 24 24"><rect x="7" y="3.5" width="10" height="17" rx="2" fill="none"/><rect x="9" y="9" width="6" height="9.5" rx=".8" fill="currentColor" stroke="none"/><path d="M10 2h4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol>
+  <symbol id="backspace" viewBox="0 0 24 24"><path d="M8 5h12v14H8l-5-7z"/><path d="M11 9l6 6M17 9l-6 6"/></symbol>
+  <symbol id="shift" viewBox="0 0 24 24"><path d="M12 4l7 8h-4v7H9v-7H5z"/></symbol>
+  <symbol id="enter" viewBox="0 0 24 24"><path d="M19 6v6H6M10 8l-4 4 4 4"/></symbol>
+</svg>
+
+<div class="page">
+
+  <div class="top">
+    <div>
+      <h1>Forever With Me · Phase 1 screens (v3)</h1>
+      <p>Every Phase 1 screen, drawn as a real Android app (the Play Store comes first). It uses standard Material 3 patterns, plain wording and real states: keyboards, an empty list, an export in progress, offline saving. Photos are blurred placeholders, the way the app shows a photo while it loads.</p>
+    </div>
+    <div class="meta">Sample person: Kamla (grandmother)<br>Second person: Arjun (friend)<br>Light by default · dark for night use</div>
+  </div>
+
+  <!-- ONBOARDING -->
+  <section>
+    <h2>Onboarding</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">1 · Welcome</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body pad">
+            <div style="margin-top:16px;border-radius:24px;overflow:hidden;height:300px;position:relative;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:4px">
+              <span class="ph bh8" style="grid-row:1 / 3"></span>
+              <span class="ph bh2"></span>
+              <span class="ph bh3"></span>
+            </div>
+            <div class="serif" style="font-size:28px;margin-top:28px;letter-spacing:-.01em">Forever With Me</div>
+            <p class="p" style="margin-top:10px;font-size:15.5px">Keep their words, their photos, and the things you still want to tell them. In one private place.</p>
+            <div class="fill"></div>
+            <div class="btn">Get started</div>
+            <div class="btn text" style="margin-top:6px">I already have an account</div>
+            <div class="cap" style="text-align:center;margin:8px 0 10px">Free. No ads. Encrypted.</div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Old photos lead, not illustrations. Two buttons, because returning users need a way in on day one.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">2 · Intro (1 of 3)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="sp"></span><span class="tbtn">Skip</span></div>
+            <div style="margin:14px 20px 0;height:290px;border-radius:24px;background:var(--surface-2);position:relative;overflow:hidden">
+              <div style="position:absolute;left:22px;right:22px;top:36px;background:var(--surface);border-radius:14px;padding:16px;box-shadow:0 6px 18px -8px rgba(0,0,0,.18)">
+                <div class="gu" style="font-size:18px;line-height:1.55">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-size:13px;color:var(--text-2);margin-top:4px">Don’t worry, it will all be fine.</div>
+                <div style="display:flex;gap:6px;margin-top:12px"><span class="tag">Gujarati</span><span class="tag">When I was worried</span></div>
+              </div>
+              <div style="position:absolute;left:40px;right:40px;top:178px;background:var(--surface);border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px -8px rgba(0,0,0,.14);opacity:.9">
+                <div class="serif" style="font-size:16px">Call me when you reach.</div>
+                <div style="display:flex;gap:6px;margin-top:10px"><span class="tag">English</span></div>
+              </div>
+            </div>
+            <div class="pad" style="margin-top:28px">
+              <h3 class="h">Write down what they used to say</h3>
+              <p class="p" style="margin-top:10px">In their own words and language. Add when they’d say it, so you remember the moment too.</p>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <div style="display:flex;gap:6px"><i style="width:18px;height:6px;border-radius:3px;background:var(--accent)"></i><i style="width:6px;height:6px;border-radius:3px;background:#D0CAC2"></i><i style="width:6px;height:6px;border-radius:3px;background:#D0CAC2"></i></div>
+              <div class="btn sm">Next</div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Shows the actual feature instead of describing it. The other two intro pages cover Memories and Journal.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">3 · Privacy</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="pad" style="margin-top:36px">
+              <h3 class="h">Before you start</h3>
+              <p class="p" style="margin-top:8px">What you keep here is personal. Here’s how we treat it.</p>
+            </div>
+            <div style="margin-top:14px">
+              <div class="li" style="align-items:flex-start"><div class="lead" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#lock"/></svg></div><div class="tx"><div class="t1">Encrypted on our servers</div><div class="t2">If our database ever leaked, your entries couldn’t be read.</div></div></div>
+              <div class="li" style="align-items:flex-start"><div class="lead" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#ban"/></svg></div><div class="tx"><div class="t1">No ads, no selling data</div><div class="t2">Nothing you write is used for anything except showing it to you.</div></div></div>
+              <div class="li" style="align-items:flex-start"><div class="lead" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#download"/></svg></div><div class="tx"><div class="t1">Free, and you can export</div><div class="t2">Nothing you save goes behind a paywall. Download all of it any time.</div></div></div>
+              <div class="li" style="align-items:flex-start"><div class="lead" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#bot"/></svg></div><div class="tx"><div class="t1">No AI version of them</div><div class="t2">We won’t build a chatbot that talks like your loved one.</div></div></div>
+            </div>
+            <div class="fill"></div>
+            <div class="pad">
+              <div class="btn">Continue</div>
+              <div class="btn text" style="margin:4px 0 8px">How encryption works</div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Plain statements, each one checkable. A link goes to the longer explanation.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SIGN IN -->
+  <section>
+    <h2>Sign in &amp; first person</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">4 · Email</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div></div>
+            <div class="pad">
+              <h3 class="h" style="margin-top:6px">Sign in or create an account</h3>
+              <p class="p" style="margin-top:8px">We’ll email you a 6-digit code. No password needed.</p>
+              <div class="tf focus" style="margin-top:26px"><label>Email</label><span>you@example.com<span class="caret"></span></span></div>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="margin-bottom:10px"><div class="btn">Send code</div></div>
+            <div class="kb">
+              <div class="sug"><span>you</span><span>@gmail.com</span><span>.com</span></div>
+              <div class="kr"><div class="k">q</div><div class="k">w</div><div class="k">e</div><div class="k">r</div><div class="k">t</div><div class="k">y</div><div class="k">u</div><div class="k">i</div><div class="k">o</div><div class="k">p</div></div>
+              <div class="kr" style="padding:0 14px"><div class="k">a</div><div class="k">s</div><div class="k">d</div><div class="k">f</div><div class="k">g</div><div class="k">h</div><div class="k">j</div><div class="k">k</div><div class="k">l</div></div>
+              <div class="kr"><div class="k f"><svg class="ic s"><use href="#shift"/></svg></div><div class="k">z</div><div class="k">x</div><div class="k">c</div><div class="k">v</div><div class="k">b</div><div class="k">n</div><div class="k">m</div><div class="k f"><svg class="ic s"><use href="#backspace"/></svg></div></div>
+              <div class="kr"><div class="k f">?123</div><div class="k">@</div><div class="k space"></div><div class="k">.</div><div class="k go"><svg class="ic s"><use href="#check"/></svg></div></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#E8EAED"><i></i></div>
+        </div></div>
+        <div class="note">Shown with the keyboard open, since that’s how people will see it. One screen for both new and returning users.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">5 · Code</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div></div>
+            <div class="pad">
+              <h3 class="h" style="margin-top:6px">Enter the code</h3>
+              <p class="p" style="margin-top:8px">Sent to yo•••@example.com. <span style="color:var(--accent);font-weight:500">Change</span></p>
+              <div class="otp"><div>4</div><div>8</div><div>2</div><div class="cur"></div><div></div><div></div></div>
+              <p class="cap" style="margin-top:14px;font-size:13px">Didn’t get it? Resend in 0:42</p>
+            </div>
+            <div class="fill"></div>
+            <div class="np">
+              <div>1</div><div>2<small>ABC</small></div><div>3<small>DEF</small></div>
+              <div>4<small>GHI</small></div><div>5<small>JKL</small></div><div>6<small>MNO</small></div>
+              <div>7<small>PQRS</small></div><div>8<small>TUV</small></div><div>9<small>WXYZ</small></div>
+              <div class="f"><svg class="ic"><use href="#backspace"/></svg></div><div>0</div><div class="go"><svg class="ic"><use href="#check"/></svg></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#E8EAED"><i></i></div>
+        </div></div>
+        <div class="note">Number pad. The code submits by itself once the sixth digit is entered, so there’s no extra button.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">6 · Add the person</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="t">Add someone</span></div>
+            <div class="pad">
+              <div style="display:flex;flex-direction:column;align-items:center;margin:8px 0 22px">
+                <div style="width:96px;height:96px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--text-2)"><svg class="ic"><use href="#camera"/></svg></div>
+                <span style="font-size:14px;color:var(--accent);font-weight:500;margin-top:10px">Add photo</span>
+              </div>
+              <div class="tf"><label>Name</label>Kamla</div>
+              <div class="tf" style="margin-top:20px"><label>Relationship</label>Grandmother<svg class="ic end"><use href="#down"/></svg></div>
+              <div class="tf empty" style="margin-top:20px">Date of birth (optional)<svg class="ic end s"><use href="#cal"/></svg></div>
+              <div class="tf empty" style="margin-top:20px">Date they passed (optional)<svg class="ic end s"><use href="#cal"/></svg></div>
+              <p class="helper" style="margin-top:12px">You can add more people later.</p>
+            </div>
+            <div class="fill"></div>
+            <div class="pad" style="margin-bottom:10px"><div class="btn">Save</div></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">A normal form. The relationship list covers mother, father, grandparent, partner, child, sibling, friend and other. Both dates are optional.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section>
+    <h2>Home</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">7 · Home</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar" style="padding-left:16px">
+              <span class="ph bh5 av" style="width:34px;height:34px"></span>
+              <span style="font-size:19px;margin-left:10px">Kamla</span><svg class="ic s" style="color:var(--text-2);margin-left:2px"><use href="#down"/></svg>
+              <span class="sp"></span><div class="ib"><svg class="ic"><use href="#account"/></svg></div>
+            </div>
+            <div class="fill clip">
+              <div class="quote-card">
+                <div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Something Kamla used to say</span><svg class="ic s" style="color:var(--text-3)"><use href="#shuffle"/></svg></div>
+                <div class="gu" style="font-size:19px;line-height:1.55;margin-top:10px">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-size:13.5px;color:var(--text-2);margin-top:4px">Don’t worry, it will all be fine.</div>
+              </div>
+              <div style="display:flex;gap:8px;padding:14px 16px 0;overflow:hidden">
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Saying</span>
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Photo</span>
+                <span class="chip"><svg class="ic xs"><use href="#plus"/></svg>Letter</span>
+              </div>
+              <div class="year" style="padding-top:20px">Recently added</div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><span class="ph bh1" style="width:48px;height:48px;border-radius:8px;flex:none"></span><div class="tx"><div class="t1">Diwali on the terrace</div><div class="t2">Photo · Oct 2019</div></div><span class="end">Today</span></div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div style="width:48px;height:48px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex:none"><svg class="ic s"><use href="#quote"/></svg></div><div class="tx"><div class="t1 hi" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">पहले खाना खा ले, फिर बात करेंगे।</div><div class="t2">Saying · Hindi</div></div><span class="end">Mon</span></div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><div style="width:48px;height:48px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex:none"><svg class="ic s"><use href="#journal"/></svg></div><div class="tx"><div class="t1" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dear Kamla, I made your dal today</div><div class="t2">Letter · Draft</div></div><span class="end">30 Nov</span></div>
+            </div>
+          </div>
+          <div class="nav"><div class="on"><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">One saying at the top (shuffle for another), quick-add buttons, then what was added recently. The tabs at the bottom cover everything else.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">8 · Switch person</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar" style="padding-left:16px"><span class="ph bh5 av" style="width:34px;height:34px"></span><span style="font-size:19px;margin-left:10px">Kamla</span></div>
+            <div class="quote-card" style="height:130px"></div>
+          </div>
+          <div class="scrim"></div>
+          <div class="sheet">
+            <div class="handle"></div>
+            <div style="font-size:16px;font-weight:500;padding:0 20px 8px">Your people</div>
+            <div class="li"><span class="ph bh5 av" style="width:40px;height:40px"></span><div class="tx"><div class="t1">Kamla</div><div class="t2">Grandmother · 1941–2025</div></div><svg class="ic" style="color:var(--accent)"><use href="#check"/></svg></div>
+            <div class="li"><span class="ph bh9 av" style="width:40px;height:40px"></span><div class="tx"><div class="t1">Arjun</div><div class="t2">Friend · 1990–2024</div></div></div>
+            <div class="divider" style="margin:6px 20px"></div>
+            <div class="li" style="color:var(--accent)"><div class="lead" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#plus"/></svg></div><div class="tx"><div class="t1" style="color:var(--accent);font-weight:500">Add someone</div></div></div>
+          </div>
+          <div class="gest" style="background:var(--surface);position:relative;z-index:12"><i></i></div>
+        </div></div>
+        <div class="note">Tap the name at the top of Home. A standard bottom sheet.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SAYINGS -->
+  <section>
+    <h2>Sayings</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">9 · Sayings list</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Sayings</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div style="display:flex;gap:8px;padding:2px 16px 8px;overflow:hidden;flex:none"><span class="chip on">All 12</span><span class="chip">Gujarati 5</span><span class="chip">Hindi 4</span><span class="chip">English 3</span></div>
+            <div class="fill clip">
+              <div style="padding:14px 20px">
+                <div class="gu" style="font-size:18px;line-height:1.55">ચિંતા ના કર, બધું સારું થઈ જશે.</div>
+                <div style="font-size:13.5px;color:var(--text-2);margin-top:3px">Don’t worry, it will all be fine.</div>
+                <div class="cap" style="margin-top:8px">When I was worried · Gujarati</div>
+              </div>
+              <div class="divider"></div>
+              <div style="padding:14px 20px">
+                <div class="hi" style="font-size:18px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।</div>
+                <div style="font-size:13.5px;color:var(--text-2);margin-top:3px">Eat first, then we’ll talk.</div>
+                <div class="cap" style="margin-top:8px">When I came home late · Hindi</div>
+              </div>
+              <div class="divider"></div>
+              <div style="padding:14px 20px">
+                <div class="serif" style="font-size:17px;line-height:1.45">Call me when you reach.</div>
+                <div class="cap" style="margin-top:8px">Every trip · English</div>
+              </div>
+              <div class="divider"></div>
+              <div style="padding:14px 20px">
+                <div class="serif" style="font-size:17px;line-height:1.45">Wear a sweater, it’s cold.</div>
+                <div class="cap" style="margin-top:8px">Every winter, even at 28°C · English</div>
+              </div>
+            </div>
+            <div class="fab"><svg class="ic"><use href="#plus"/></svg></div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div class="on"><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">A simple list with dividers. Their words are in the serif; everything else is UI text.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">10 · Add a saying</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="t">New saying</span><span class="sp"></span><span class="tbtn">Save</span></div>
+            <div class="pad">
+              <div class="tf area focus" style="margin-top:8px;min-height:110px"><label>What did Kamla say?</label><span class="hi" style="font-size:18px;line-height:1.55">पहले खाना खा ले, फिर बात करेंगे।<span class="caret"></span></span></div>
+              <div class="ov" style="margin:20px 0 10px">Language</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Gujarati</span><span class="chip on"><svg class="ic xs"><use href="#check"/></svg>Hindi</span><span class="chip">English</span><span class="chip">Other</span></div>
+              <div class="tf" style="margin-top:24px;font-size:15px"><label>Meaning (optional)</label>Eat first, then we’ll talk.</div>
+              <div class="tf" style="margin-top:20px;font-size:15px"><label>When would Kamla say it?</label>Every time I came home late</div>
+              <p class="helper" style="margin-top:14px;display:flex;align-items:center;gap:6px"><svg class="ic xs"><use href="#lock"/></svg>Saved exactly as typed. Encrypted on our servers.</p>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Save sits in the top bar, the standard Android place for it. Choosing a language just tags the saying; the phone’s own keyboard does the typing.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">11 · Sayings (empty)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Sayings</span></div>
+            <div class="fill pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px">
+              <div style="width:72px;height:72px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center"><svg class="ic"><use href="#quote"/></svg></div>
+              <div style="font-size:18px;margin-top:20px">Nothing here yet</div>
+              <p class="p" style="margin-top:8px;max-width:250px">What’s something Arjun always used to say? Write it the way he said it.</p>
+              <div class="btn sm" style="margin-top:20px"><svg class="ic s"><use href="#plus"/></svg>Add a saying</div>
+            </div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div class="on"><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">What a new person’s page looks like (here, Arjun’s). The empty state asks one gentle question. <b>Open question:</b> should we ask for pronouns when adding a person, or always use their name?</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section>
+    <h2>Memories</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">12 · Memories</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Memories</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div class="fill clip">
+              <div class="year">2023 <span>2</span></div>
+              <div class="grid3"><span class="ph bh4"></span><span class="ph bh9"></span><span></span></div>
+              <div class="year">2021 <span>3</span></div>
+              <div class="grid3"><span class="ph bh2"></span><div style="background:var(--accent-bg);padding:9px;font-family:var(--serif);font-size:11.5px;line-height:1.35;color:var(--text);overflow:hidden">She taught me to fold samosas. I still can’t do the corners.</div><span class="ph bh7"></span></div>
+              <div class="year">2019 <span>4</span></div>
+              <div class="grid3"><span class="ph bh1"></span><span class="ph bh6"></span><span class="ph bh3"></span><span class="ph bh1" style="filter:hue-rotate(-12deg) brightness(1.1)"></span></div>
+              <div class="year">1962 <span>1</span></div>
+              <div class="grid3"><span class="ph bh8"></span></div>
+            </div>
+            <div class="fab"><svg class="ic"><use href="#plus"/></svg></div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div class="on"><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">A gallery grid grouped by year, like the phone’s own photo app. A memory without a photo shows as a text tile.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">13 · Add a memory</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#close"/></svg></div><span class="t">New memory</span><span class="sp"></span><span class="tbtn">Save</span></div>
+            <div class="pad">
+              <div style="position:relative;border-radius:16px;overflow:hidden;height:180px;margin-top:4px"><span class="ph bh1" style="position:absolute;inset:0"></span>
+                <span style="position:absolute;right:10px;top:10px;height:32px;padding:0 12px;border-radius:16px;background:rgba(0,0,0,.45);color:#fff;font-size:13px;display:flex;align-items:center;gap:6px"><svg class="ic xs"><use href="#edit"/></svg>Change</span>
+              </div>
+              <p class="cap" style="margin:8px 4px 0">Resized from 4.1 MB to 312 KB to save space.</p>
+              <div class="tf area" style="margin-top:20px;font-size:15px"><label>What happened?</label>Diwali on the terrace. She made everyone light a diya, even the neighbours’ kids.</div>
+              <div style="display:flex;gap:12px;margin-top:20px">
+                <div class="tf" style="flex:1;font-size:15px;padding:0 12px"><label>When</label>Oct 2019</div>
+                <div class="tf" style="flex:1.3;font-size:15px;padding:0 12px"><label>Where</label>Ahmedabad</div>
+              </div>
+              <p class="helper" style="margin-top:12px">Photos up to 5 MB. An exact date isn’t needed; a month or year is fine.</p>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">The resize is mentioned once, in small text. The date accepts “Oct 2019” or just “2019”.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section>
+    <h2>Journal</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">14 · Journal</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Journal</span><span class="sp"></span><div class="ib"><svg class="ic"><use href="#search"/></svg></div></div>
+            <div class="tabs"><div class="on">Letters to Kamla</div><div>Reflections</div></div>
+            <div class="fill clip">
+              <div style="display:flex;align-items:center;gap:8px;padding:12px 20px;font-size:12.5px;color:var(--text-2);background:var(--surface-2)"><svg class="ic xs"><use href="#lock"/></svg>Only you can see your journal.</div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div style="font-size:22px;line-height:1">30</div><div class="cap">Nov</div></div><div class="tx"><div class="t1">Dear Kamla, I made your dal today</div><div class="t2">It wasn’t the same, but the house smelled like Sunday mornings again.</div><span class="tag" style="margin-top:8px">Draft</span></div></div>
+              <div class="divider" style="margin-left:74px"></div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div style="font-size:22px;line-height:1">14</div><div class="cap">Nov</div></div><div class="tx"><div class="t1">It’s been a year</div><div class="t2">I kept thinking you’d call to ask if I’d eaten.</div></div></div>
+              <div class="divider" style="margin-left:74px"></div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div style="font-size:22px;line-height:1">20</div><div class="cap">Oct</div></div><div class="tx"><div class="t1">Happy Diwali, Ba</div><div class="t2">We lit one extra diya on the terrace.</div></div></div>
+              <div class="divider" style="margin-left:74px"></div>
+              <div class="li" style="align-items:flex-start;padding-top:14px"><div style="width:40px;text-align:center;flex:none"><div style="font-size:22px;line-height:1">3</div><div class="cap">Sep</div></div><div class="tx"><div class="t1">The mango tree flowered</div></div></div>
+            </div>
+            <div class="fab"><svg class="ic s"><use href="#edit"/></svg>Write</div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div class="on"><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--surface-2)"><i></i></div>
+        </div></div>
+        <div class="note">Two tabs. A thin banner says the journal is private. No word counts or streaks.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">15 · Writing (dark mode, offline)</div>
+        <div class="phone"><div class="screen dark">
+          <div class="cam"></div>
+          <div class="sb"><span>1:52</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="sp"></span><div class="ib"><svg class="ic"><use href="#more"/></svg></div><span class="tbtn">Done</span></div>
+            <div style="display:flex;align-items:center;gap:6px;padding:0 20px 10px;font-size:12px;color:var(--d-text-2)"><svg class="ic xs"><use href="#cloudoff"/></svg>Offline. Saved on this phone.</div>
+            <div class="pad fill clip">
+              <div style="font-size:12.5px;color:var(--d-text-2)">Thu, 4 Dec · Letter to Kamla</div>
+              <div class="serif" style="font-size:17px;line-height:1.6;margin-top:14px">Dear Kamla,<br><br>I couldn’t sleep, so I made your dal. It wasn’t the same. I think you never told anyone the real amount of jeera. But the house smelled like Sunday mornings again.<br><br>I wanted to tell you<span class="caret"></span></div>
+            </div>
+            <div class="kb dark">
+              <div class="sug"><span>that</span><span>about</span><span>how</span></div>
+              <div class="kr"><div class="k">q</div><div class="k">w</div><div class="k">e</div><div class="k">r</div><div class="k">t</div><div class="k">y</div><div class="k">u</div><div class="k">i</div><div class="k">o</div><div class="k">p</div></div>
+              <div class="kr" style="padding:0 14px"><div class="k">a</div><div class="k">s</div><div class="k">d</div><div class="k">f</div><div class="k">g</div><div class="k">h</div><div class="k">j</div><div class="k">k</div><div class="k">l</div></div>
+              <div class="kr"><div class="k f"><svg class="ic s"><use href="#shift"/></svg></div><div class="k">z</div><div class="k">x</div><div class="k">c</div><div class="k">v</div><div class="k">b</div><div class="k">n</div><div class="k">m</div><div class="k f"><svg class="ic s"><use href="#backspace"/></svg></div></div>
+              <div class="kr"><div class="k f">?123</div><div class="k">,</div><div class="k space"></div><div class="k">.</div><div class="k go"><svg class="ic s"><use href="#enter"/></svg></div></div>
+            </div>
+          </div>
+          <div class="gest" style="background:#1F1F1F"><i></i></div>
+        </div></div>
+        <div class="note">Dark mode follows the phone’s setting. It’s a plain dark grey with the app’s original blue. The offline note is one small line.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALM -->
+  <section>
+    <h2>Calm</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">16 · Calm (dark mode)</div>
+        <div class="phone"><div class="screen dark">
+          <div class="cam"></div>
+          <div class="sb"><span>1:58</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><span class="t" style="margin-left:16px">Calm</span></div>
+            <div class="fill" style="display:flex;flex-direction:column;align-items:center;text-align:center">
+              <div style="position:relative;width:240px;height:240px;display:flex;align-items:center;justify-content:center;margin-top:30px">
+                <div class="breath"></div>
+                <span class="bl i">Breathe in</span><span class="bl o">Breathe out</span>
+              </div>
+              <div style="font-size:13px;color:var(--d-text-2);margin-top:26px">Kamla used to say</div>
+              <div class="serif" style="font-size:18px;margin-top:6px">Call me when you reach.</div>
+              <div class="fill"></div>
+              <div class="btn outline sm" style="margin-bottom:18px"><svg class="ic s"><use href="#call"/></svg>Talk to someone</div>
+            </div>
+          </div>
+          <div class="nav"><div><span><svg class="ic s"><use href="#home"/></svg></span>Home</div><div><span><svg class="ic s"><use href="#quote"/></svg></span>Sayings</div><div><span><svg class="ic s"><use href="#photo"/></svg></span>Memories</div><div><span><svg class="ic s"><use href="#journal"/></svg></span>Journal</div><div class="on"><span><svg class="ic s"><use href="#calm"/></svg></span>Calm</div></div>
+          <div class="gest" style="background:var(--d-surface)"><i></i></div>
+        </div></div>
+        <div class="note">The circle grows for 4 seconds and shrinks for 4, starting by itself. A random saying sits below. This tab is always dark.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">17 · Talk to someone</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>1:59</span><span class="r"><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Talk to someone</span></div>
+            <p class="p pad" style="margin:4px 0 6px">Free, confidential support. You don’t need to be in crisis to call.</p>
+            <div class="sec">India</div>
+            <div class="li"><div class="tx"><div class="t1">Tele-MANAS</div><div class="t2">14416 · 24 hours · many languages</div></div><div class="ib" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="sec">Other countries</div>
+            <div class="li"><div class="tx"><div class="t1">988 Suicide &amp; Crisis Lifeline</div><div class="t2">US · 988 · call or text</div></div><div class="ib" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="li"><div class="tx"><div class="t1">Samaritans</div><div class="t2">UK &amp; Ireland · 116 123</div></div><div class="ib" style="background:var(--accent-bg);color:var(--accent)"><svg class="ic s"><use href="#call"/></svg></div></div>
+            <div class="li"><div class="tx"><div class="t1" style="color:var(--accent)">See all countries</div></div><svg class="ic s" style="color:var(--text-3)"><use href="#right"/></svg></div>
+            <div class="fill"></div>
+            <div style="margin:0 16px 14px;padding:12px 14px;border-radius:12px;background:#F7E7E5;color:#7A2620;font-size:13px;line-height:1.45">If you’re in immediate danger, call your local emergency number.</div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Your region is listed first. Tapping the call button opens the dialler. All numbers need checking before launch.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section>
+    <h2>Settings &amp; your data</h2>
+    <div class="row">
+
+      <div class="shot"><div class="lbl">18 · Settings</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Settings</span></div>
+            <div class="fill clip">
+              <div class="sec" style="padding-top:6px">People</div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><span class="ph bh5 av" style="width:36px;height:36px"></span><div class="tx"><div class="t1">Kamla</div></div><svg class="ic s" style="color:var(--text-3)"><use href="#right"/></svg></div>
+              <div class="li" style="padding-top:8px;padding-bottom:8px"><span class="ph bh9 av" style="width:36px;height:36px"></span><div class="tx"><div class="t1">Arjun</div></div><svg class="ic s" style="color:var(--text-3)"><use href="#right"/></svg></div>
+              <div class="sec">Privacy &amp; data</div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#lock"/></svg><div class="tx"><div class="t1">Encryption</div><div class="t2">On for everything you save</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#sync"/></svg><div class="tx"><div class="t1">Sync</div><div class="t2">Last synced 2 minutes ago</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#download"/></svg><div class="tx"><div class="t1">Export your data</div><div class="t2">Free, any time</div></div></div>
+              <div class="sec">Account</div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#mail"/></svg><div class="tx"><div class="t1">you@example.com</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px"><svg class="ic" style="color:var(--text-2)"><use href="#logout"/></svg><div class="tx"><div class="t1">Sign out</div></div></div>
+              <div class="li" style="padding-top:9px;padding-bottom:9px;color:var(--danger)"><svg class="ic"><use href="#trash"/></svg><div class="tx"><div class="t1" style="color:var(--danger)">Delete account</div></div></div>
+            </div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">A normal Android settings list. Reached from the account icon on Home.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">19 · Export (in progress)</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Export your data</span></div>
+            <p class="p pad" style="margin-top:4px">A ZIP file with everything you’ve saved: text as readable files, photos at the size they were stored.</p>
+            <div style="margin-top:10px">
+              <div class="li" style="min-height:48px"><div class="tx"><div class="t1">People</div></div><span class="end">2</span></div>
+              <div class="li" style="min-height:48px"><div class="tx"><div class="t1">Sayings</div></div><span class="end">19</span></div>
+              <div class="li" style="min-height:48px"><div class="tx"><div class="t1">Memories &amp; photos</div></div><span class="end">31</span></div>
+              <div class="li" style="min-height:48px"><div class="tx"><div class="t1">Journal entries</div></div><span class="end">8</span></div>
+            </div>
+            <div style="margin:14px 20px 0;padding:16px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">
+              <div style="display:flex;justify-content:space-between;font-size:14px"><span>Preparing your export…</span><span style="color:var(--text-2)">62%</span></div>
+              <div class="progress" style="margin-top:12px"><i></i></div>
+              <div class="cap" style="margin-top:10px">You can leave this screen. We’ll notify you when it’s ready.</div>
+            </div>
+            <div class="fill"></div>
+            <p class="helper pad" style="margin:0 0 12px">The ZIP isn’t encrypted, so keep it somewhere safe.</p>
+            <div class="pad" style="margin-bottom:10px"><div class="btn dis">Preparing…</div></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">Shown mid-export, because that’s the state people will actually wait in.</div>
+      </div>
+
+      <div class="shot"><div class="lbl">20 · Delete account</div>
+        <div class="phone"><div class="screen">
+          <div class="cam"></div>
+          <div class="sb"><span>9:41</span><span class="r"><svg class="ic"><use href="#wifi"/></svg><svg class="ic"><use href="#sig"/></svg><svg class="ic"><use href="#bat"/></svg></span></div>
+          <div class="body">
+            <div class="appbar"><div class="ib"><svg class="ic"><use href="#back"/></svg></div><span class="t">Settings</span></div>
+            <div class="sec" style="padding-top:6px">People</div>
+            <div class="li"><span class="ph bh5 av" style="width:36px;height:36px"></span><div class="tx"><div class="t1">Kamla</div></div></div>
+            <div class="li"><span class="ph bh9 av" style="width:36px;height:36px"></span><div class="tx"><div class="t1">Arjun</div></div></div>
+          </div>
+          <div class="scrim"></div>
+          <div class="dialog">
+            <h4>Delete your account?</h4>
+            <p class="p" style="font-size:14px">This permanently deletes Kamla’s and Arjun’s pages, including every saying, memory and journal entry. We can’t recover them afterwards.</p>
+            <p style="font-size:14px;color:var(--accent);font-weight:500;margin-top:12px">Export your data first</p>
+            <div class="tf empty" style="margin-top:18px;background:transparent">Type DELETE to confirm</div>
+            <div class="acts"><span class="tbtn">Cancel</span><span class="tbtn" style="color:var(--danger);opacity:.45">Delete</span></div>
+          </div>
+          <div class="gest"><i></i></div>
+        </div></div>
+        <div class="note">A standard confirmation dialog. Delete stays greyed out until DELETE is typed.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="notes">
+    <div>
+      <h3>What changed from v2</h3>
+      <ul>
+        <li>Built on standard Android (Material 3) parts: outlined text fields, bottom bar, tabs, sheets, dialogs.</li>
+        <li>No decorative motifs: no seals, tape, paper grain or roman numerals.</li>
+        <li>Plain wording. It says what happens.</li>
+        <li>Real states: keyboards, empty list, export in progress, offline.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Type &amp; colour</h3>
+      <ul>
+        <li>Roboto for the interface.</li>
+        <li>Literata (a reading serif) only for things written by you or them.</li>
+        <li>Noto Serif Gujarati and Devanagari for sayings in those scripts.</li>
+        <li>One accent colour: the app’s blue, made darker for light mode (#3D5A80). Dark mode keeps the original #8D9FC8.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Open questions</h3>
+      <ul>
+        <li>Ask for pronouns when adding a person, or always use their name? (Screen 11 uses “he” for Arjun as an example.)</li>
+        <li>Should Calm always be dark, or follow the phone’s setting?</li>
+        <li>Intro pages: three, or skip straight to sign-in?</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
