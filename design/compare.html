@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever With Me — pick a Phase 1 direction</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2128; background: #ecebe7; height: 100vh; display: grid; grid-template-columns: 300px 1fr; }
+  aside { background: #fff; border-right: 1px solid #dcdad4; padding: 20px 16px; overflow-y: auto; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin: 0 0 18px; }
+  .opt { display: block; width: 100%; text-align: left; border: 1px solid #dcdad4; background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 10px; cursor: pointer; font: inherit; color: inherit; }
+  .opt:hover { border-color: #9aa0b0; }
+  .opt[aria-current="true"] { border-color: #3E5384; box-shadow: 0 0 0 2px #3E538433; }
+  .opt b { display: block; font-size: 14px; }
+  .opt span { display: block; font-size: 13px; color: #555; margin-top: 2px; }
+  .sw { display: flex; gap: 4px; margin-top: 8px; }
+  .sw i { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #0002; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
+  .rec { background: #e3e8f3; color: #2c3d66; }
+  .no { background: #f1e4e2; color: #7a2e27; }
+  .notes { font-size: 13px; color: #444; border-top: 1px solid #e6e4de; padding-top: 14px; margin-top: 8px; }
+  .notes p { margin: 0 0 8px; }
+  main { display: flex; flex-direction: column; min-width: 0; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #f7f6f3; border-bottom: 1px solid #dcdad4; font-size: 13px; }
+  .bar a { color: #3E5384; }
+  iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+  @media (max-width: 800px) { body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } aside { max-height: 45vh; } }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Pick a Phase 1 direction</h1>
+  <p class="sub">All five mockups in one place. Click one to view it on the right.</p>
+
+  <button class="opt" data-src="phase-1-ui-v5.html" aria-current="true">
+    <b>v5 · Family album <span class="tag rec">recommended</span></b>
+    <span>Revamp of v2. Off-white pages, album blue for anything tappable, one red seal for “private”. Photos in photo corners, sayings on index cards, candle on Calm. Night uses the app’s existing #141821.</span>
+    <div class="sw"><i style="background:#F4F3EF"></i><i style="background:#3E5384"></i><i style="background:#A3322D"></i><i style="background:#141821"></i></div>
+  </button>
+
+  <button class="opt" data-src="phase-1-ui-v4.html">
+    <b>v4 · Material 3, warm paper</b>
+    <span>Real Android feel (Roboto). Blue = safety, terracotta = love. Literata for their words, Gujarati/Devanagari serif for sayings. Night is warm brown with a candle accent.</span>
+    <div class="sw"><i style="background:#F7F2EB"></i><i style="background:#3D5A80"></i><i style="background:#B5674D"></i><i style="background:#1A1614"></i></div>
+  </button>
+
+  <button class="opt" data-src="phase-1-ui-v3.html">
+    <b>v3 · Clean neutral</b>
+    <span>Plain white surfaces, single blue accent. The most “standard app” of the set.</span>
+    <div class="sw"><i style="background:#FAF8F5"></i><i style="background:#FFFFFF"></i><i style="background:#3D5A80"></i><i style="background:#1E1C19"></i></div>
+  </button>
+
+  <button class="opt" data-src="phase-1-ui-v2.html">
+    <b>v2 · Keepsake <span class="tag no">felt AI-made</span></b>
+    <span>Cream paper, rust and sage, wax seal. You liked the warmth; v5 keeps it without the tropes.</span>
+    <div class="sw"><i style="background:#F3EDE2"></i><i style="background:#A4573A"></i><i style="background:#6F7A60"></i><i style="background:#8E2E29"></i></div>
+  </button>
+
+  <button class="opt" data-src="phase-1-ui.html">
+    <b>v1 · Dark <span class="tag no">felt AI-made</span></b>
+    <span>Dark-first, soft blue and warm gold, close to the current app.</span>
+    <div class="sw"><i style="background:#1C2230"></i><i style="background:#8D9FC8"></i><i style="background:#D8B98C"></i><i style="background:#E6E8EC"></i></div>
+  </button>
+
+  <div class="notes">
+    <p><b>Why v5:</b> it’s the one built from your feedback. It keeps v2’s warmth (the part you liked) and drops the glossy cards, mono labels, tape and coloured heading words that made v1/v2 look AI-made. It also reuses the app’s current night colour, so dark mode is less work in Phase 1.</p>
+    <p><b>To decide:</b> pick one, or say “v5 but with v4’s X”. Then I’ll turn its colours and fonts into theme tokens and start the Phase 1 screens.</p>
+  </div>
+</aside>
+<main>
+  <div class="bar"><span id="cur">phase-1-ui-v5.html</span><a id="open" href="phase-1-ui-v5.html" target="_blank">Open full page ↗</a></div>
+  <iframe id="view" src="phase-1-ui-v5.html" title="Mockup preview"></iframe>
+</main>
+<script>
+  const view = document.getElementById('view'), cur = document.getElementById('cur'), open = document.getElementById('open');
+  document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-current', 'false'));
+    b.setAttribute('aria-current', 'true');
+    view.src = cur.textContent = open.href = b.dataset.src;
+    open.href = b.dataset.src;
+  }));
+</script>
+</body>
+</html>
