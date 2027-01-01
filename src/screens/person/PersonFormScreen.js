@@ -1,5 +1,7 @@
 import React, {useState} from 'react';
-import {Alert, StyleSheet, Text, View} from 'react-native';
+import {Alert, Pressable, StyleSheet, Text, View} from 'react-native';
+import Photo, {usePhotoPick} from '../../components/Photo';
+import Print from '../../components/Print';
 import {
   Button,
   Chips,
@@ -37,6 +39,8 @@ const PersonFormScreen = ({navigation, route}) => {
   const [passed, setPassed] = useState(yearOf(editing?.passedDate));
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [photoId, setPhotoId] = useState(editing?.photoId);
+  const photo = usePhotoPick(setError);
   const shownName = name.trim();
   const first = !navigation.canGoBack();
 
@@ -52,21 +56,26 @@ const PersonFormScreen = ({navigation, route}) => {
     }
     setBusy(true);
     try {
-      const person = await store.save('lovedOnes', {
-        id: editing?.id,
-        name: shownName,
-        relationship: relationship.trim(),
-        pronouns,
-        // Keep a fuller date if there is one and the year hasn't changed.
-        birthDate:
-          born === yearOf(editing?.birthDate)
-            ? editing?.birthDate
-            : born || undefined,
-        passedDate:
-          passed === yearOf(editing?.passedDate)
-            ? editing?.passedDate
-            : passed || undefined,
-      });
+      const person = await store.save(
+        'lovedOnes',
+        {
+          id: editing?.id,
+          photoId,
+          name: shownName,
+          relationship: relationship.trim(),
+          pronouns,
+          // Keep a fuller date if there is one and the year hasn't changed.
+          birthDate:
+            born === yearOf(editing?.birthDate)
+              ? editing?.birthDate
+              : born || undefined,
+          passedDate:
+            passed === yearOf(editing?.passedDate)
+              ? editing?.passedDate
+              : passed || undefined,
+        },
+        photo.path,
+      );
       if (!editing) {
         await store.choosePerson(person.id);
       }
@@ -82,7 +91,7 @@ const PersonFormScreen = ({navigation, route}) => {
   const remove = () =>
     Alert.alert(
       `Remove ${editing.name}?`,
-      `This deletes ${editing.name}’s page and every saying on it. It can’t be undone.`,
+      `This deletes ${editing.name}’s page and everything on it: sayings, photos, memories and letters. It can’t be undone.`,
       [
         {text: `Keep ${editing.name}`, style: 'cancel'},
         {
@@ -116,10 +125,44 @@ const PersonFormScreen = ({navigation, route}) => {
         <Button
           label={label}
           busy={busy}
-          disabled={!shownName}
+          disabled={!shownName || photo.busy}
           onPress={save}
         />
       }>
+      <View style={styles.photoRow}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={
+            photo.path || photoId ? 'Change their photo' : 'Add a photo'
+          }
+          onPress={photo.pick}>
+          {photo.path || photoId ? (
+            <Print width={92} height={100} tilt={-2}>
+              <Photo id={photoId} path={photo.path} />
+            </Print>
+          ) : (
+            <View style={styles.photo}>
+              <Text style={[type.small, styles.photoText]}>
+                {photo.busy ? 'Opening…' : 'Add a photo'}
+              </Text>
+            </View>
+          )}
+        </Pressable>
+        {photo.path || photoId ? (
+          <Link
+            label="Take it out"
+            color={colors.inkSoft}
+            onPress={() => {
+              photo.clear();
+              setPhotoId(undefined);
+            }}
+          />
+        ) : (
+          <Text style={[type.small, styles.fill]}>
+            Optional. You can add one any time.
+          </Text>
+        )}
+      </View>
       <Text accessibilityRole="header" style={type.title}>
         This is a place for
       </Text>
@@ -202,6 +245,28 @@ const PersonFormScreen = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
+  fill: {flex: 1},
+  photoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 20,
+    paddingVertical: 8,
+    paddingLeft: 5,
+    marginBottom: 12,
+  },
+  photo: {
+    width: 84,
+    height: 100,
+    padding: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: colors.outline,
+    backgroundColor: colors.card,
+    transform: [{rotate: '-2deg'}],
+  },
+  photoText: {textAlign: 'center', color: colors.blue},
   name: {marginTop: 8, minHeight: 54},
   chips: {marginTop: 12},
   years: {flexDirection: 'row', gap: 22},

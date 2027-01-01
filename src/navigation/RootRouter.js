@@ -6,15 +6,21 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {Button, Link} from '../components/ui';
 import {AlbumProvider, useAlbum} from '../context/AlbumContext';
 import {AuthProvider, useAuth} from '../context/AuthContext';
+import AlbumScreen from '../screens/album/AlbumScreen';
+import MemoryFormScreen from '../screens/album/MemoryFormScreen';
 import CodeScreen from '../screens/auth/CodeScreen';
 import EmailScreen from '../screens/auth/EmailScreen';
+import CalmScreen from '../screens/calm/CalmScreen';
 import HomeScreen from '../screens/home/HomeScreen';
+import LetterScreen from '../screens/letters/LetterScreen';
+import LettersScreen from '../screens/letters/LettersScreen';
 import PersonFormScreen from '../screens/person/PersonFormScreen';
 import SayingFormScreen from '../screens/sayings/SayingFormScreen';
 import SayingsScreen from '../screens/sayings/SayingsScreen';
 import IntroScreen from '../screens/welcome/IntroScreen';
 import PrivacyScreen from '../screens/welcome/PrivacyScreen';
 import WelcomeScreen from '../screens/welcome/WelcomeScreen';
+import CopyScreen from '../screens/you/CopyScreen';
 import DeleteAccountScreen from '../screens/you/DeleteAccountScreen';
 import YouScreen from '../screens/you/YouScreen';
 import {colors, type} from '../theme/theme';
@@ -37,11 +43,13 @@ const renderTabBar = props => <TabBar {...props} />;
 // Covers the splash picture, so it can't show through while pages change.
 const onPaper = ({children}) => <View style={styles.paper}>{children}</View>;
 
-// Album, Letters and Calm join these as they are built.
 const Tabs = () => (
   <Tab.Navigator tabBar={renderTabBar} screenOptions={plain}>
     <Tab.Screen name="Home" component={HomeScreen} />
     <Tab.Screen name="Sayings" component={SayingsScreen} />
+    <Tab.Screen name="Album" component={AlbumScreen} />
+    <Tab.Screen name="Letters" component={LettersScreen} />
+    <Tab.Screen name="Calm" component={CalmScreen} />
   </Tab.Navigator>
 );
 
@@ -94,7 +102,10 @@ const SignedIn = () => {
       )}
       <Stack.Screen name="PersonForm" component={PersonFormScreen} />
       <Stack.Screen name="SayingForm" component={SayingFormScreen} />
+      <Stack.Screen name="MemoryForm" component={MemoryFormScreen} />
+      <Stack.Screen name="Letter" component={LetterScreen} />
       <Stack.Screen name="You" component={YouScreen} />
+      <Stack.Screen name="Copy" component={CopyScreen} />
       <Stack.Screen name="Privacy" component={PrivacyScreen} />
       <Stack.Screen name="DeleteAccount" component={DeleteAccountScreen} />
     </Stack.Navigator>

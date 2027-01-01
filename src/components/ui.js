@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
-import {colors, fonts, type} from '../theme/theme';
+import {colors, fonts, night as nightColors, type} from '../theme/theme';
 import Icon from './Icon';
 
 // `footer` stays above the keyboard while the rest scrolls.
@@ -51,6 +51,7 @@ export const TopBar = ({
   action,
   onAction,
   actionDisabled,
+  night,
 }) => (
   <View style={styles.top}>
     {icon && (
@@ -59,17 +60,29 @@ export const TopBar = ({
         accessibilityLabel={icon === 'back' ? 'Back' : 'Close'}
         hitSlop={12}
         onPress={onIcon}>
-        <Icon name={icon} size={24} />
+        <Icon
+          name={icon}
+          size={24}
+          color={night ? nightColors.inkSoft : colors.inkSoft}
+        />
       </Pressable>
     )}
     <Text
       accessibilityRole="header"
       numberOfLines={2}
-      style={large ? styles.topLarge : styles.topTitle}>
+      style={[
+        large ? styles.topLarge : styles.topTitle,
+        night && {color: nightColors.inkSoft},
+      ]}>
       {title}
     </Text>
     {action && (
-      <Link label={action} onPress={onAction} disabled={actionDisabled} />
+      <Link
+        label={action}
+        onPress={onAction}
+        disabled={actionDisabled}
+        color={night ? nightColors.blue : colors.blue}
+      />
     )}
   </View>
 );
@@ -205,7 +218,7 @@ export const Section = ({children}) => (
   <Text style={styles.section}>{children}</Text>
 );
 
-export const Sheet = ({visible, onClose, children}) => {
+export const Sheet = ({visible, onClose, night, children}) => {
   const insets = useSafeAreaInsets();
   return (
     <Modal
@@ -222,7 +235,12 @@ export const Sheet = ({visible, onClose, children}) => {
           onPress={onClose}
           style={[StyleSheet.absoluteFill, styles.scrim]}
         />
-        <View style={[styles.sheet, {paddingBottom: insets.bottom + 18}]}>
+        <View
+          style={[
+            styles.sheet,
+            night && {backgroundColor: nightColors.paperRaised},
+            {paddingBottom: insets.bottom + 18},
+          ]}>
           <View style={styles.handle} />
           {children}
         </View>
@@ -231,9 +249,11 @@ export const Sheet = ({visible, onClose, children}) => {
   );
 };
 
-export const ErrorText = ({children}) =>
+export const ErrorText = ({children, color}) =>
   children ? (
-    <Text accessibilityLiveRegion="polite" style={styles.error}>
+    <Text
+      accessibilityLiveRegion="polite"
+      style={[styles.error, color && {color}]}>
       {children}
     </Text>
   ) : null;

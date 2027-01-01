@@ -5,6 +5,7 @@ import {
   ErrorText,
   Label,
   LineInput,
+  Link,
   Screen,
   TopBar,
 } from '../../components/ui';
@@ -63,6 +64,11 @@ const DeleteAccountScreen = ({navigation}) => {
         {names ? ` for ${names}` : ''}. It also destroys the key that encrypts
         it, so nothing can be recovered, even by us.
       </Text>
+      <Link
+        label="Make a copy first"
+        onPress={() => navigation.navigate('Copy')}
+        style={{marginTop: 16}}
+      />
       <Label>Type {WORD} to confirm</Label>
       <LineInput
         accessibilityLabel={`Type ${WORD} to confirm`}

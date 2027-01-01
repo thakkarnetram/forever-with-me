@@ -8,6 +8,7 @@ import React, {
 import {AppState} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AlbumStore} from '../data/AlbumStore';
+import {createPhotoFiles} from '../data/photoFiles';
 import {useAuth} from './AuthContext';
 
 const RETRY_EVERY = 30000;
@@ -18,7 +19,12 @@ export const AlbumProvider = ({children}) => {
   const [store, setStore] = useState(null);
 
   useEffect(() => {
-    const next = new AlbumStore({storage: AsyncStorage, api, userId: user.id});
+    const next = new AlbumStore({
+      storage: AsyncStorage,
+      api,
+      files: createPhotoFiles(user.id),
+      userId: user.id,
+    });
     setStore(next);
     next.load().then(() => next.sync());
 
@@ -53,8 +59,15 @@ export const useAlbum = () => {
   const people = store.list('lovedOnes').reverse();
   const person =
     people.find(p => p.id === store.meta.currentPersonId) || people[0];
-  const sayings = store
-    .list('sayings')
-    .filter(s => s.lovedOneId === person?.id);
-  return {store, people, person, sayings};
+  const theirs = kind =>
+    store.list(kind).filter(r => r.lovedOneId === person?.id);
+  return {
+    store,
+    people,
+    person,
+    sayings: theirs('sayings'),
+    memories: theirs('memories'),
+    letters: theirs('letters'),
+    ownLetters: store.list('letters').filter(l => !l.lovedOneId),
+  };
 };

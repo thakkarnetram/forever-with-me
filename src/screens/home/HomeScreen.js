@@ -3,21 +3,39 @@ import {Pressable, StyleSheet, Text, View} from 'react-native';
 import Icon from '../../components/Icon';
 import IndexCard, {Saying} from '../../components/IndexCard';
 import PeopleSheet from '../../components/PeopleSheet';
-import Print, {Initial} from '../../components/Print';
+import Photo, {Portrait} from '../../components/Photo';
+import Print from '../../components/Print';
 import {Link, Row, Screen} from '../../components/ui';
 import {useAlbum} from '../../context/AlbumContext';
-import {languageName, personLine} from '../../data/words';
+import {firstLine, languageName, personLine, shortDate} from '../../data/words';
 import {colors, fontForWords, fonts, type} from '../../theme/theme';
 
 const HomeScreen = ({navigation}) => {
-  const {person, sayings} = useAlbum();
+  const {person, sayings, memories} = useAlbum();
   const [choosing, setChoosing] = useState(false);
   const [turn, setTurn] = useState(() => Math.floor(Math.random() * 1000));
   if (!person) {
     return null;
   }
   const saying = sayings[turn % sayings.length];
-  const write = () => navigation.navigate('SayingForm', {personId: person.id});
+  const add = screen => () =>
+    navigation.navigate(screen, {personId: person.id});
+  const recent = [
+    ...sayings.map(s => ({
+      ...s,
+      screen: 'SayingForm',
+      title: s.text,
+      detail: ['Saying', languageName(s.language)],
+    })),
+    ...memories.map(m => ({
+      ...m,
+      screen: 'MemoryForm',
+      title: firstLine(m.text).title || m.place || 'A photo',
+      detail: [m.photoId ? 'Photo' : 'Memory', shortDate(m.date)],
+    })),
+  ]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 3);
 
   return (
     <Screen
@@ -37,7 +55,7 @@ const HomeScreen = ({navigation}) => {
         onPress={() => setChoosing(true)}
         style={styles.person}>
         <Print width={92} height={100} tilt={-2}>
-          <Initial name={person.name} size={44} />
+          <Portrait person={person} size={44} />
         </Print>
         <View style={styles.who}>
           <View style={styles.nameRow}>
@@ -84,36 +102,45 @@ const HomeScreen = ({navigation}) => {
           </Text>
         </IndexCard>
       )}
-      <Link
-        label={saying ? 'Add a saying' : 'Write the first card'}
-        onPress={write}
-        style={styles.add}
-      />
+      <View style={styles.add}>
+        <Link label="+ Saying" onPress={add('SayingForm')} />
+        <Link label="+ Photo" onPress={add('MemoryForm')} />
+        <Link label="+ Letter" onPress={add('Letter')} />
+      </View>
 
-      {sayings.length > 0 && (
+      {recent.length > 0 && (
         <>
           <Text accessibilityRole="header" style={styles.recent}>
             Recently added
           </Text>
-          {sayings.slice(0, 3).map((item, i, shown) => (
+          {recent.map((item, i) => (
             <Row
               key={item.id}
+              left={
+                item.photoId && (
+                  <Print
+                    width={46}
+                    height={40}
+                    corners={false}
+                    style={styles.thumb}>
+                    <Photo id={item.photoId} />
+                  </Print>
+                )
+              }
               label={
                 <Text
                   numberOfLines={1}
                   style={[
                     type.item,
-                    {fontFamily: fontForWords(item.text), lineHeight: 27},
+                    {fontFamily: fontForWords(item.title), lineHeight: 27},
                   ]}>
-                  {item.text}
+                  {item.title}
                 </Text>
               }
-              detail={['Saying', languageName(item.language)]
-                .filter(Boolean)
-                .join(' · ')}
-              last={i === shown.length - 1}
+              detail={item.detail.filter(Boolean).join(' · ')}
+              last={i === recent.length - 1}
               onPress={() =>
-                navigation.navigate('SayingForm', {
+                navigation.navigate(item.screen, {
                   personId: person.id,
                   id: item.id,
                 })
@@ -161,7 +188,8 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     color: colors.inkSoft,
   },
-  add: {marginTop: 16, alignSelf: 'flex-start'},
+  add: {flexDirection: 'row', gap: 24, marginTop: 18},
+  thumb: {padding: 3},
   recent: {
     fontFamily: fonts.sansBold,
     fontSize: 15,

@@ -47,12 +47,12 @@ Text is nearly free; **media is the only real cost**.
 | Data | Approach |
 |---|---|
 | Text (memories, sayings, journals) | MongoDB Atlas (free tier to start), encrypted |
-| Photos | Compressed on-device to WebP (~300 KB each) |
+| Photos | Compressed on-device to JPEG (~150 KB each) |
 | Voice | Re-encoded on-device to Opus ~24 kbps (~180 KB/min) |
-| Media storage | MongoDB too — 5 MB upload cap, compressed on-device, encrypted, stored as binary |
+| Media storage | MongoDB too — 500 KB upload cap, compressed on-device, encrypted, stored as binary |
 | Video | The expensive one — cap clips (e.g. 60s @ 720p) or make it the only paid feature |
 
-Atlas free tier is 512 MB total — roughly 1,700 compressed photos across all users. Watch usage; when it gets close, upgrade Atlas or move media to object storage. *(Verify current pricing before committing.)*
+Atlas free tier is 512 MB total — roughly 3,400 compressed photos across all users. Watch usage; when it gets close, upgrade Atlas or move media to object storage. *(Verify current pricing before committing.)*
 
 **If money is ever needed, in this order:**
 1. Optional "keep it free for someone else" donation
@@ -124,34 +124,34 @@ Every query is scoped to the owner. All user content fields are encrypted (see *
 *Branch: `revamp/phase-1`. Goal: a launchable, trustworthy first release.*
 
 ### Foundations
-- [ ] **Line up auth.** The app calls `/start-auth` and `/verify-otp` (email OTP); the server only has `/signup` and `/login` (password). Move the server to email OTP, sent through **Gmail SMTP** (app password). OTPs are stored hashed and expire.
-- [ ] JWT payload uses the user id. Tokens expire, with a refresh flow.
-- [ ] Auth middleware on every protected route; queries scoped to the owner.
-- [ ] Logout in the app.
-- [ ] Account + data deletion (required by the Play Store).
-- [ ] Point the app at a configurable API URL, not a hard-coded LAN IP.
-- [ ] **Encryption layer** — per-user data keys, field encryption helpers, email blind index (see *Encryption at rest*).
+- [x] **Line up auth.** The app calls `/start-auth` and `/verify-otp` (email OTP); the server only has `/signup` and `/login` (password). Move the server to email OTP, sent through **Gmail SMTP** (app password). OTPs are stored hashed and expire.
+- [x] JWT payload uses the user id. Tokens expire, with a refresh flow.
+- [x] Auth middleware on every protected route; queries scoped to the owner.
+- [x] Logout in the app.
+- [x] Account + data deletion (required by the Play Store).
+- [x] Point the app at a configurable API URL, not a hard-coded LAN IP.
+- [x] **Encryption layer** — per-user data keys, field encryption helpers, email blind index (see *Encryption at rest*).
 - [ ] Generate primary + recovery master keys; store the recovery key offline.
 - [ ] Scheduled encrypted backup of the database.
-- [ ] Remove the unused Firebase deps (decided: drop).
+- [x] Remove the unused Firebase deps (decided: drop).
 
 ### Known server bugs to fix first
-- [ ] `app.use(cors)` → `app.use(cors())` (requests hang as written).
-- [ ] Signup: `User.create` isn't awaited, and `.save()` is called on a promise.
-- [ ] `memory.js` / `journal.js` use `export default` in a CommonJS project.
-- [ ] Signup response returns the password hash.
-- [ ] `journal.js` uses `default: Date.now()`, so every entry gets the server start time (should be `Date.now`).
-- [ ] Errors return raw objects with status 501. Return sanitized errors with the correct codes.
-- [ ] Add `helmet`, rate limiting (especially on OTP), and input validation.
+- [x] `app.use(cors)` → `app.use(cors())` (requests hang as written).
+- [x] Signup: `User.create` isn't awaited, and `.save()` is called on a promise.
+- [x] `memory.js` / `journal.js` use `export default` in a CommonJS project.
+- [x] Signup response returns the password hash.
+- [x] `journal.js` uses `default: Date.now()`, so every entry gets the server start time (should be `Date.now`).
+- [x] Errors return raw objects with status 501. Return sanitized errors with the correct codes.
+- [x] Add `helmet`, rate limiting (especially on OTP), and input validation.
 
 ### Features
-- [ ] **Loved-one profiles** — create / edit / list; supports more than one.
-- [ ] **"Things they used to say"** — text, language, context. *The signature feature; ship first.*
-- [ ] **Memory Wall** — text plus one compressed photo (≤ 5 MB, encrypted in Mongo), with a date. (Restore data loading; it currently renders empty.)
-- [ ] **Journal** — two modes: *Reflection* and *Letters to them*. Restyle to the dark theme.
-- [ ] **Calm Corner** — breathing animation, a random saying or photo of their person, crisis helplines by country (e.g. India: Tele-MANAS 14416). Fix the interval leak.
-- [ ] **Offline-first sync** — local store, plus background sync to the server.
-- [ ] **Export everything** — zip of the data and original media.
+- [x] **Loved-one profiles** — create / edit / list; supports more than one.
+- [x] **"Things they used to say"** — text, language, context. *The signature feature; ship first.*
+- [x] **Album** — a photo with its story, year and place, or a story on its own. Photos are shrunk on the phone to about 150 KB, without location details.
+- [x] **Letters** — to them, or to myself. Saved while writing; the page turns dark at night.
+- [x] **Calm Corner** — breathing animation, a random saying of their person, crisis helplines by country (e.g. India: Tele-MANAS 14416).
+- [x] **Offline-first sync** — local store, plus background sync to the server.
+- [x] **Export everything** — a ZIP that opens in any browser, with every photo.
 
 ### Launch cut (if time is tight)
 Profiles → Sayings → Memory Wall → Journal → Export. Polish the Calm Corner right after.

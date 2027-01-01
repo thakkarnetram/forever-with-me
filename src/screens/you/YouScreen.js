@@ -84,6 +84,12 @@ const YouScreen = ({navigation}) => {
       ))}
       <Section>Your data</Section>
       <Row
+        label="Copy of everything"
+        value="Free"
+        right={<Icon name="right" size={16} color={colors.outline} />}
+        onPress={() => navigation.navigate('Copy')}
+      />
+      <Row
         label="How we keep it safe"
         right={<Icon name="right" size={16} color={colors.outline} />}
         onPress={() => navigation.navigate('Privacy', {again: true})}

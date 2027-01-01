@@ -13,16 +13,34 @@ const memoryStorage = () => {
 };
 const failure = status => Object.assign(new Error('failed'), {status});
 
+const memoryFiles = () => {
+  const data = new Map();
+  return {
+    data,
+    pathOf: id => `/photos/${id}.jpg`,
+    list: async () => [...data.keys()],
+    keep: async (from, id) => void data.set(id, from),
+    read: async id => data.get(id),
+    write: async (id, value) => void data.set(id, value),
+    remove: async id => void data.delete(id),
+    eraseAll: async () => data.clear(),
+  };
+};
+
 let storage;
+let files;
 let api;
 let store;
-const make = () => new AlbumStore({storage, api, userId: 'u1'});
+const make = () => new AlbumStore({storage, api, files, userId: 'u1'});
 
 beforeEach(async () => {
   storage = memoryStorage();
+  files = memoryFiles();
   api = {
     save: jest.fn(async () => {}),
     remove: jest.fn(async () => {}),
+    savePhoto: jest.fn(async () => {}),
+    photo: jest.fn(async () => ({data: 'PICTURE'})),
     changes: jest.fn(async () => ({cursor: 'c1', changes: {}})),
   };
   store = make();
@@ -130,4 +148,82 @@ test('erasing leaves nothing behind for this user only', async () => {
   await store.save('lovedOnes', {name: 'Kamla'});
   await store.erase();
   expect([...storage.data.keys()]).toEqual(['album:u2:meta']);
+});
+
+const withPerson = async () => {
+  const person = await store.save('lovedOnes', {name: 'Kamla'});
+  await store.sync();
+  return {lovedOneId: person.id};
+};
+
+test('a photo is sent once, before the memory that uses it', async () => {
+  const theirs = await withPerson();
+  const order = [];
+  api.savePhoto.mockImplementation(async (id, data) => order.push(data));
+  api.save.mockImplementation(async path => order.push(path));
+  const memory = await store.save('memories', {...theirs, text: 'A'}, 'small');
+  await store.sync();
+  expect(order).toEqual(['small', 'memories']);
+  expect(api.save.mock.calls.at(-1)[2]).not.toHaveProperty('photoSent');
+
+  await store.save('memories', {id: memory.id, text: 'B'});
+  await store.sync();
+  expect(order).toEqual(['small', 'memories', 'memories']);
+  expect(store.pending()).toBe(0);
+});
+
+test('if the server lost the photo, it is sent again', async () => {
+  const theirs = await withPerson();
+  api.save.mockRejectedValueOnce(failure(422));
+  await store.save('memories', theirs, 'small');
+  await store.sync();
+  await store.sync();
+  expect(api.savePhoto).toHaveBeenCalledTimes(2);
+  expect(store.pending()).toBe(0);
+});
+
+test('a photo leaves the phone when replaced, deleted, or its person goes', async () => {
+  const theirs = await withPerson();
+  const first = await store.save('memories', theirs, 'one');
+  const second = await store.save('memories', {id: first.id}, 'two');
+  expect([...files.data.keys()]).toEqual([second.photoId]);
+  await store.remove('memories', first.id);
+  expect(files.data.size).toBe(0);
+
+  await store.save('memories', theirs, 'three');
+  await store.save('letters', {...theirs, text: 'Dear Kamla'});
+  await store.save('letters', {text: 'To myself'});
+  await store.remove('lovedOnes', theirs.lovedOneId);
+  expect(files.data.size).toBe(0);
+  expect(store.list('memories')).toEqual([]);
+  expect(store.list('letters').map(l => l.text)).toEqual(['To myself']);
+});
+
+test('a new phone fetches the photos, and one lost photo does not stop the rest', async () => {
+  const memory = (id, photoId) => ({
+    id,
+    photoId,
+    lovedOneId: 'p1',
+    createdAt: '2025-01-01T00:00:00.000Z',
+  });
+  api.changes.mockResolvedValueOnce({
+    cursor: 'c2',
+    changes: {memories: [memory('m1', 'lost'), memory('m2', 'found')]},
+  });
+  api.photo.mockImplementation(async id => {
+    if (id === 'lost') {
+      throw failure(404);
+    }
+    return {data: 'PICTURE'};
+  });
+  await store.sync();
+  expect(store.syncState).toBe('idle');
+  expect(store.photoUri('found')).toBe('file:///photos/found.jpg');
+  expect(store.photoUri('lost')).toBeNull();
+  expect(store.missingPhotos()).toEqual([]);
+
+  const reopened = make();
+  files.data.set('stray', 'x');
+  await reopened.load();
+  expect([...files.data.keys()]).toEqual(['found']);
 });

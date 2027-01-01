@@ -48,7 +48,7 @@ const PAGES = [
   },
   {
     title: 'Tell them what you still want to say',
-    text: 'Write a letter whenever you need to. Only you can read it.',
+    text: 'Write a letter whenever you need to. It’s private, and never shared.',
     picture: (
       <View style={{backgroundColor: colors.card, padding: 22, ...shadow}}>
         <Text
