@@ -12,7 +12,13 @@ const album = {
   people: [{...kamla, photoId: 'ph1'}],
   sayings: [saying('s1', '<b>Eat</b> first')],
   memories: [
-    {id: 'm1', lovedOneId: 'p1', text: 'Terrace', photoId: 'ph2', createdAt: at},
+    {
+      id: 'm1',
+      lovedOneId: 'p1',
+      text: 'Terrace',
+      photoId: 'ph2',
+      createdAt: at,
+    },
   ],
   letters: [
     {id: 'l1', lovedOneId: 'p1', text: 'Dear Kamla', createdAt: at},
@@ -42,14 +48,19 @@ test('puts everything in the copy, and leaves nothing behind', async () => {
     expect(page).toContain(text);
   }
   expect(page).toContain('&lt;b&gt;Eat&lt;/b&gt; first');
-  expect(page).toContain('src="photos/0002.jpg"');
+  // Inside the page, so they show without the rest of the ZIP.
+  expect(page).toContain('src="data:image/jpeg;base64,ph1"');
+  expect(page).toContain('src="data:image/jpeg;base64,ph2"');
+  expect(page).not.toContain('photo:ph');
   expect(inside.get(`${INSIDE}/photos/0001.jpg`)).toBe('ph1');
   const data = JSON.parse(inside.get(`${INSIDE}/data.json`));
   expect(data.memories[0].photo).toBe('photos/0002.jpg');
   expect(data.letters).toHaveLength(2);
 
   expect(screen.getByText('Your copy is saved.')).toBeTruthy();
-  expect([...files.keys()].filter(p => p.startsWith('/cache/copy'))).toEqual([]);
+  expect([...files.keys()].filter(p => p.startsWith('/cache/copy'))).toEqual(
+    [],
+  );
 });
 
 test('offline, it says which photos are still missing', async () => {

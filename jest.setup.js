@@ -26,6 +26,8 @@ jest.mock('@dr.pogodin/react-native-fs', () => {
       under(folder).map(path => ({name: path.split('/').at(-1), path})),
     readFile: async path => files.get(path),
     writeFile: async (path, text) => void files.set(path, text),
+    appendFile: async (path, text) =>
+      void files.set(path, (files.get(path) ?? '') + text),
     copyFile: async (from, to) => void files.set(to, files.get(from)),
     moveFile: async (from, to) => {
       files.set(to, files.get(from));

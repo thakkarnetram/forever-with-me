@@ -1,4 +1,5 @@
 import {
+  appendFile,
   CachesDirectoryPath,
   copyFile,
   exists,
@@ -30,7 +31,22 @@ const forFile = ({dirty, rev, rejected, photoSent, ...record}) => record;
 const today = () => {
   const now = new Date();
   const two = n => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(
+    now.getDate(),
+  )}`;
+};
+
+// The photos go inside the page itself: a phone's browser can't reach the other
+// files in the ZIP. One at a time, so a big album doesn't fill the memory.
+const writePage = async (path, page, files) => {
+  await writeFile(path, '', 'utf8');
+  for (const [i, part] of page.split(/"photo:([^"]+)"/).entries()) {
+    await appendFile(
+      path,
+      i % 2 ? `"data:image/jpeg;base64,${await files.read(part)}"` : part,
+      'utf8',
+    );
+  }
 };
 
 // Writes everything to one ZIP and asks where to put it. Returns false if the
@@ -54,15 +70,20 @@ export const makeCopy = async store => {
         names.set(photoId, name);
       }
     }
-    const photoName = id => names.get(id);
-    await writeFile(
+    await writePage(
       `${inside}/Open me.html`,
-      copyPage({people, sayings, memories, letters, photoName}),
-      'utf8',
+      copyPage({
+        people,
+        sayings,
+        memories,
+        letters,
+        hasPhoto: id => names.has(id),
+      }),
+      store.files,
     );
     const withPhoto = record => ({
       ...forFile(record),
-      ...(record.photoId && {photo: photoName(record.photoId) ?? null}),
+      ...(record.photoId && {photo: names.get(record.photoId) ?? null}),
     });
     await writeFile(
       `${inside}/data.json`,
