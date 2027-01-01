@@ -34,6 +34,9 @@ const plain = {headerShown: false};
 
 const renderTabBar = props => <TabBar {...props} />;
 
+// Covers the splash picture, so it can't show through while pages change.
+const onPaper = ({children}) => <View style={styles.paper}>{children}</View>;
+
 // Album, Letters and Calm join these as they are built.
 const Tabs = () => (
   <Tab.Navigator tabBar={renderTabBar} screenOptions={plain}>
@@ -76,14 +79,14 @@ const Opening = () => {
 const SignedIn = () => {
   const {store, people} = useAlbum();
   if (!store.loaded) {
-    return <View style={styles.center} />;
+    return null; // the splash picture is still showing behind
   }
   // On a new phone, look for an existing album before asking who it's for.
   if (!people.length && !store.meta.cursor) {
     return <Opening />;
   }
   return (
-    <Stack.Navigator screenOptions={plain}>
+    <Stack.Navigator layout={onPaper} screenOptions={plain}>
       {people.length ? (
         <Stack.Screen name="Tabs" component={Tabs} />
       ) : (
@@ -99,7 +102,7 @@ const SignedIn = () => {
 };
 
 const SignedOut = () => (
-  <Stack.Navigator screenOptions={plain}>
+  <Stack.Navigator layout={onPaper} screenOptions={plain}>
     <Stack.Screen name="Welcome" component={WelcomeScreen} />
     <Stack.Screen name="Intro" component={IntroScreen} />
     <Stack.Screen name="Privacy" component={PrivacyScreen} />
@@ -111,7 +114,7 @@ const SignedOut = () => (
 const Router = () => {
   const {status, user} = useAuth();
   if (status === 'loading') {
-    return <View style={styles.center} />;
+    return null; // the splash picture is still showing behind
   }
   if (status === 'signedOut') {
     return <SignedOut />;
@@ -132,6 +135,7 @@ const RootRouter = () => (
 );
 
 const styles = StyleSheet.create({
+  paper: {flex: 1, backgroundColor: colors.paper},
   center: {
     flex: 1,
     alignItems: 'center',

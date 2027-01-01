@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown until the first page is ready. The size matches Android 12's own splash, so the picture doesn't jump. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/paper" />
+    <item android:width="288dp" android:height="288dp" android:gravity="center" android:drawable="@drawable/ic_together" />
+</layer-list>
