@@ -77,3 +77,6 @@ yarn-error.log
 
 # local env
 .env.dev
+
+# private keys
+*.pem

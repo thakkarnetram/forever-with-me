@@ -10,7 +10,7 @@ const press = async name => {
 test('invites the first card when nothing is saved yet', async () => {
   const {navigation} = await openScreen(HomeScreen, {album: {people: [kamla]}});
   screen.getByText(/What’s something Kamla always used to say/);
-  await press('Write the first card');
+  await press('+ Saying');
   expect(navigation.navigate).toHaveBeenCalledWith('SayingForm', {
     personId: 'p1',
   });

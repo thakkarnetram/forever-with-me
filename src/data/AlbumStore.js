@@ -1,7 +1,12 @@
 import {newId} from './id';
 
 // People before what belongs to them: the server needs the person first.
-const PATHS = {lovedOnes: 'loved-ones', sayings: 'sayings'};
+const PATHS = {
+  lovedOnes: 'loved-ones',
+  sayings: 'sayings',
+  memories: 'memories',
+  letters: 'letters',
+};
 const KINDS = Object.keys(PATHS);
 
 // Everything is written to the phone first, then synced in the background.
@@ -10,12 +15,18 @@ const KINDS = Object.keys(PATHS);
 //   dirty:    has changes the server doesn't have yet
 //   rev:      goes up on every local edit, so an edit made mid-sync isn't lost
 //   rejected: the server refused it; kept on the phone until it's edited
+//   photoSent: the photo the server already has, if it's the current one
+// Photos are files next to the records (see photoFiles.js). They are sent
+// before the record that uses them, and fetched after everything else.
 export class AlbumStore {
-  constructor({storage, api, userId}) {
+  constructor({storage, api, files, userId}) {
     this.storage = storage;
     this.api = api;
+    this.files = files;
+    this.photos = new Set(); // ids of the photos on this phone
+    this.lostPhotos = new Set(); // not on the server either
     this.prefix = `album:${userId}:`;
-    this.records = {lovedOnes: new Map(), sayings: new Map()};
+    this.records = Object.fromEntries(KINDS.map(kind => [kind, new Map()]));
     this.meta = {cursor: null, lastSyncedAt: null, currentPersonId: null};
     this.loaded = false;
     this.syncState = 'idle'; // idle | syncing | offline
@@ -54,6 +65,13 @@ export class AlbumStore {
       const [kind, id] = key.slice(this.prefix.length).split(':');
       this.records[kind]?.set(id, JSON.parse(value));
     }
+    for (const id of await this.files.list()) {
+      if (this.usesPhoto(id)) {
+        this.photos.add(id);
+      } else {
+        await this.files.remove(id); // left behind by a save that failed
+      }
+    }
     this.loaded = true;
     this.emit();
   }
@@ -75,23 +93,53 @@ export class AlbumStore {
     ).length;
   }
 
+  photoUri(id) {
+    return this.photos.has(id) ? `file://${this.files.pathOf(id)}` : null;
+  }
+
+  usesPhoto(id) {
+    return KINDS.some(kind => this.list(kind).some(r => r.photoId === id));
+  }
+
+  missingPhotos() {
+    return KINDS.flatMap(kind => this.list(kind))
+      .map(r => r.photoId)
+      .filter(id => id && !this.photos.has(id) && !this.lostPhotos.has(id));
+  }
+
+  async forgetPhoto(id) {
+    if (this.photos.delete(id)) {
+      await this.files.remove(id);
+    }
+  }
+
   async write(kind, record) {
+    const before = this.records[kind].get(record.id)?.photoId;
     await this.storage.setItem(
       this.key(kind, record.id),
       JSON.stringify(record),
     );
     this.records[kind].set(record.id, record);
+    if (before && before !== record.photoId) {
+      await this.forgetPhoto(before);
+    }
   }
 
   async drop(kind, id) {
+    const photoId = this.records[kind].get(id)?.photoId;
     this.records[kind].delete(id);
     await this.storage.removeItem(this.key(kind, id));
+    if (photoId) {
+      await this.forgetPhoto(photoId);
+    }
   }
 
   async dropBelongings(personId) {
-    for (const saying of [...this.records.sayings.values()]) {
-      if (saying.lovedOneId === personId) {
-        await this.drop('sayings', saying.id);
+    for (const kind of KINDS) {
+      for (const record of [...this.records[kind].values()]) {
+        if (record.lovedOneId === personId) {
+          await this.drop(kind, record.id);
+        }
       }
     }
   }
@@ -101,13 +149,22 @@ export class AlbumStore {
     await this.storage.setItem(this.metaKey(), JSON.stringify(this.meta));
   }
 
-  async save(kind, values) {
+  // `photoPath` is a new photo for this record. It's moved into the album.
+  async save(kind, values, photoPath) {
     const id = values.id || newId();
+    let photo = {};
+    if (photoPath) {
+      const photoId = newId();
+      await this.files.keep(photoPath, photoId);
+      this.photos.add(photoId);
+      photo = {photoId};
+    }
     const existing = this.records[kind].get(id);
     const record = {
       createdAt: new Date().toISOString(),
       ...existing,
       ...values,
+      ...photo,
       id,
       dirty: true,
       rejected: false,
@@ -167,6 +224,7 @@ export class AlbumStore {
         this.again = false;
         await this.push();
         await this.pull();
+        await this.fetchPhotos();
       } while (this.again && !this.closed);
       this.syncState = 'idle';
     } catch {
@@ -193,23 +251,50 @@ export class AlbumStore {
     }
   }
 
+  async pushPhoto(kind, {id, photoId, photoSent}) {
+    if (!photoId || photoId === photoSent || !this.photos.has(photoId)) {
+      return;
+    }
+    await this.api.savePhoto(photoId, await this.files.read(photoId));
+    await this.markPhoto(kind, id, photoId);
+  }
+
+  async markPhoto(kind, id, photoSent) {
+    const current = this.records[kind].get(id);
+    if (current && !current.deleted && !this.closed) {
+      await this.write(kind, {...current, photoSent});
+    }
+  }
+
   async pushOne(kind, record) {
-    const {id, rev, dirty, rejected, deleted, updatedAt, ...content} = record;
+    const {
+      id,
+      rev,
+      dirty,
+      rejected,
+      deleted,
+      updatedAt,
+      photoSent,
+      ...content
+    } = record;
     let outcome = 'saved';
     try {
       if (deleted) {
         await this.api.remove(PATHS[kind], id);
         outcome = 'gone';
       } else {
+        await this.pushPhoto(kind, record);
         await this.api.save(PATHS[kind], id, content);
       }
     } catch (err) {
       if (err.status === 410) {
         outcome = 'gone';
-      } else if (err.status === 400 || err.status === 409) {
+      } else if ([400, 409, 413].includes(err.status)) {
         outcome = 'rejected';
       } else if (err.status === 422) {
-        return; // its person isn't on the server yet; the next sync retries
+        // Its person or photo isn't on the server. The next sync sends both.
+        await this.markPhoto(kind, id, undefined);
+        return;
       } else {
         throw err;
       }
@@ -250,11 +335,37 @@ export class AlbumStore {
             await this.dropBelongings(change.id);
           }
         } else {
-          await this.write(kind, {...change, dirty: false});
+          await this.write(kind, {
+            ...change,
+            dirty: false,
+            photoSent: change.photoId,
+          });
         }
       }
     }
     await this.setMeta({cursor, lastSyncedAt: new Date().toISOString()});
+  }
+
+  // Stops as soon as there is something to send.
+  async fetchPhotos() {
+    for (const id of this.missingPhotos()) {
+      if (this.again || this.closed) {
+        return;
+      }
+      try {
+        const {data} = await this.api.photo(id);
+        if (!this.closed && this.usesPhoto(id)) {
+          await this.files.write(id, data);
+          this.photos.add(id);
+          this.emit();
+        }
+      } catch (err) {
+        if (err.status !== 404) {
+          throw err;
+        }
+        this.lostPhotos.add(id);
+      }
+    }
   }
 
   close() {
@@ -268,5 +379,6 @@ export class AlbumStore {
       k.startsWith(this.prefix),
     );
     await this.storage.multiRemove(keys);
+    await this.files.eraseAll();
   }
 }

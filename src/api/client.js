@@ -1,4 +1,5 @@
 const TIMEOUT = 20000;
+const PHOTO_TIMEOUT = 90000; // a photo takes longer on a slow connection
 
 export class ApiError extends Error {
   constructor(message, status = 0, retryAfter) {
@@ -13,13 +14,14 @@ export const createApi = (baseUrl, session) => {
   let refreshing = null;
 
   const send = async (method, path, body, token) => {
+    const timeout = path.startsWith('/photos/') ? PHOTO_TIMEOUT : TIMEOUT;
     if (!baseUrl) {
       throw new ApiError(
         'The app has no server address. Set API_URL in .env.dev.',
       );
     }
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), TIMEOUT);
+    const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const res = await fetch(`${baseUrl}/api/v1${path}`, {
         method,
@@ -96,6 +98,8 @@ export const createApi = (baseUrl, session) => {
     deleteAccount: () => authed('DELETE', '/account'),
     save: (path, id, record) => authed('PUT', `/${path}/${id}`, record),
     remove: (path, id) => authed('DELETE', `/${path}/${id}`),
+    savePhoto: (id, data) => authed('PUT', `/photos/${id}`, {data}),
+    photo: id => authed('GET', `/photos/${id}`),
     changes: since =>
       authed(
         'GET',

@@ -17,6 +17,19 @@ export const colors = {
   scrim: 'rgba(20,24,33,0.42)',
 };
 
+// The album's cover: for Calm, and for letters written late.
+export const night = {
+  paper: '#141821',
+  paperRaised: '#1C2130',
+  ink: '#E7E4DD',
+  inkSoft: '#A3A6B0',
+  inkFaint: '#868B9C', // lighter than the mockup so tab names stay readable
+  line: '#2C3243',
+  blue: '#8D9FC8',
+  seal: '#DD8A82', // readable on the dark page
+  flame: '#F2C77A',
+};
+
 // Names match the files in android/app/src/main/assets/fonts.
 export const fonts = {
   serifLight: 'Spectral-Light',

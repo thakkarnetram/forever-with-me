@@ -31,3 +31,55 @@ export const capital = text =>
 
 export const personLine = person =>
   [capital(person.relationship), lifeYears(person)].filter(Boolean).join(' · ');
+
+export const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const DAYS = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+
+// '2019-10' as 'Oct 2019', and '2019' as it is.
+export const shortDate = date => {
+  const [y, m, d] = (date || '').split('-');
+  return [d && Number(d), m && MONTHS[m - 1].slice(0, 3), y]
+    .filter(Boolean)
+    .join(' ');
+};
+
+// The way you'd write it at the top of a letter.
+export const letterDate = (iso, now = new Date()) => {
+  const date = new Date(iso);
+  const day = `${DAYS[date.getDay()]} ${date.getDate()} ${
+    MONTHS[date.getMonth()]
+  }`;
+  return date.getFullYear() === now.getFullYear()
+    ? day
+    : `${day} ${date.getFullYear()}`;
+};
+
+// The first line that says something, and what follows it.
+export const firstLine = text => {
+  const [title = '', ...rest] = (text || '')
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean);
+  return {title, rest: rest.join(' ')};
+};

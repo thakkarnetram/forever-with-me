@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {Alert, StyleSheet, Text, TextInput} from 'react-native';
 import IndexCard from '../../components/IndexCard';
 import {
@@ -10,6 +10,7 @@ import {
   Screen,
   TopBar,
 } from '../../components/ui';
+import useLeaveGuard from '../../components/useLeaveGuard';
 import {useAlbum} from '../../context/AlbumContext';
 import {LANGUAGES, refer} from '../../data/words';
 import {colors, fontForWords, fonts, type} from '../../theme/theme';
@@ -27,32 +28,13 @@ const SayingFormScreen = ({navigation, route}) => {
   const [values, setValues] = useState(start);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const finished = useRef(false);
   const set = field => value => setValues(v => ({...v, [field]: value}));
   const changed = FIELDS.some(field => values[field] !== start[field]);
 
-  // Never lose something half written to a stray back press.
-  useEffect(
-    () =>
-      navigation.addListener('beforeRemove', event => {
-        if (finished.current || !changed) {
-          return;
-        }
-        event.preventDefault();
-        Alert.alert(
-          'Leave without saving?',
-          'What you’ve written on this card will be lost.',
-          [
-            {text: 'Keep writing', style: 'cancel'},
-            {
-              text: 'Leave',
-              style: 'destructive',
-              onPress: () => navigation.dispatch(event.data.action),
-            },
-          ],
-        );
-      }),
-    [navigation, changed],
+  const finished = useLeaveGuard(
+    navigation,
+    changed,
+    'What you’ve written on this card will be lost.',
   );
 
   if (!person) {

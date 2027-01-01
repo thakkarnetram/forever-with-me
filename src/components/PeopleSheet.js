@@ -4,7 +4,8 @@ import {useAlbum} from '../context/AlbumContext';
 import {personLine} from '../data/words';
 import {colors, fontForWords, type} from '../theme/theme';
 import Icon from './Icon';
-import Print, {Initial} from './Print';
+import {Portrait} from './Photo';
+import Print from './Print';
 import {Row, Sheet} from './ui';
 
 const PeopleSheet = ({visible, onClose, navigation}) => {
@@ -28,7 +29,7 @@ const PeopleSheet = ({visible, onClose, navigation}) => {
                 height={46}
                 corners={false}
                 style={styles.print}>
-                <Initial name={p.name} size={22} />
+                <Portrait person={p} size={22} />
               </Print>
             }
             label={
