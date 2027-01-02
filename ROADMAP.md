@@ -152,6 +152,7 @@ Every query is scoped to the owner. All user content fields are encrypted (see *
 - [x] **Calm Corner** — breathing animation, a random saying of their person, crisis helplines by country (e.g. India: Tele-MANAS 14416).
 - [x] **Offline-first sync** — local store, plus background sync to the server.
 - [x] **Export everything** — a ZIP that opens in any browser, with every photo.
+- [x] **Memory book** — one person’s sayings, photos and stories as a book, saved as a PDF or printed. Letters only if chosen.
 
 ### Launch cut (if time is tight)
 Profiles → Sayings → Memory Wall → Journal → Export. Polish the Calm Corner right after.
@@ -170,7 +171,7 @@ Profiles → Sayings → Memory Wall → Journal → Export. Polish the Calm Cor
 
 - [ ] **Story collection link** — a web form where friends and family add a story without installing the app. It lands in the user's space only after they approve it.
 - [ ] **Optional shared space** — invite family to one loved one's space. Journals always stay private.
-- [ ] **Memory book** — PDF export; printed books as the dignified revenue stream.
+- [ ] **Printed books** — ordered from a memory book, as the dignified revenue stream.
 - [ ] **Localization** — Hindi, Gujarati, and more.
 
 ## Later / exploring
