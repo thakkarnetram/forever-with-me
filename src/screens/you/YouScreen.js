@@ -5,6 +5,7 @@ import Seal from '../../components/Seal';
 import {Row, Screen, Section, TopBar} from '../../components/ui';
 import {useAlbum} from '../../context/AlbumContext';
 import {useAuth} from '../../context/AuthContext';
+import {canMakeBook} from '../../data/makeBook';
 import {capital} from '../../data/words';
 import {colors, fonts, shadow, type} from '../../theme/theme';
 
@@ -83,6 +84,14 @@ const YouScreen = ({navigation}) => {
         />
       ))}
       <Section>Your data</Section>
+      {people.length > 0 && canMakeBook() && (
+        <Row
+          label="Memory book"
+          value="PDF or print"
+          right={<Icon name="right" size={16} color={colors.outline} />}
+          onPress={() => navigation.navigate('Book')}
+        />
+      )}
       <Row
         label="Copy of everything"
         value="Free"

@@ -20,6 +20,7 @@ import SayingsScreen from '../screens/sayings/SayingsScreen';
 import IntroScreen from '../screens/welcome/IntroScreen';
 import PrivacyScreen from '../screens/welcome/PrivacyScreen';
 import WelcomeScreen from '../screens/welcome/WelcomeScreen';
+import BookScreen from '../screens/you/BookScreen';
 import CopyScreen from '../screens/you/CopyScreen';
 import DeleteAccountScreen from '../screens/you/DeleteAccountScreen';
 import YouScreen from '../screens/you/YouScreen';
@@ -105,6 +106,7 @@ const SignedIn = () => {
       <Stack.Screen name="MemoryForm" component={MemoryFormScreen} />
       <Stack.Screen name="Letter" component={LetterScreen} />
       <Stack.Screen name="You" component={YouScreen} />
+      <Stack.Screen name="Book" component={BookScreen} />
       <Stack.Screen name="Copy" component={CopyScreen} />
       <Stack.Screen name="Privacy" component={PrivacyScreen} />
       <Stack.Screen name="DeleteAccount" component={DeleteAccountScreen} />

@@ -1,19 +1,14 @@
 import {
-  firstLine,
-  languageName,
-  letterDate,
-  personLine,
-  shortDate,
-} from './words';
+  about,
+  byYear,
+  corner,
+  details,
+  line,
+  oldestFirst,
+  safe,
+} from './pageParts';
+import {firstLine, languageName, letterDate, personLine} from './words';
 
-const SAFE = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'};
-const safe = text => String(text ?? '').replace(/[&<>"]/g, c => SAFE[c]);
-const line = (tag, text, name) =>
-  text ? `<${tag}${name ? ` class="${name}"` : ''}>${safe(text)}</${tag}>` : '';
-
-// The same paper, ink and photo corners as the app (see theme.js).
-const corner = (angle, place) =>
-  `linear-gradient(${angle}deg,#2A3044 50%,transparent 50%) ${place}/20px 20px no-repeat`;
 const STYLE = `
 *{box-sizing:border-box}
 body{margin:0;background:#F4F3EF;color:#1D2130;font:18px/1.65 Georgia,'Noto Serif',serif;-webkit-text-size-adjust:100%}
@@ -54,8 +49,6 @@ nav a{color:#3E5384;font:600 16px/44px system-ui,sans-serif;text-decoration:none
 footer{margin-top:80px;padding-top:20px;border-top:1px solid #DEDBD3}
 @media print{body{background:#fff}nav{display:none}.person+.person,.own{break-before:page}h2,h3{break-after:avoid}}`;
 
-const oldestFirst = (a, b) => a.createdAt.localeCompare(b.createdAt);
-const details = parts => line('p', parts.filter(Boolean).join(' · '), 'small');
 const section = (title, items) =>
   items.length ? `<h2>${safe(title)}</h2>${items.join('')}` : '';
 
@@ -71,19 +64,6 @@ const letterItem = letter =>
     letterDate(letter.createdAt, new Date(0)),
     'small',
   )}${line('p', letter.text)}</article>`;
-
-// From the earliest year on, like a life. Undated ones come last.
-const byYear = memories => {
-  const years = new Map();
-  const when = m => m.date || '9999';
-  for (const memory of [...memories].sort(
-    (a, b) => when(a).localeCompare(when(b)) || oldestFirst(a, b),
-  )) {
-    const year = memory.date?.slice(0, 4) ?? 'Some time';
-    years.set(year, [...(years.get(year) ?? []), memory]);
-  }
-  return [...years];
-};
 
 // One page that opens in any browser. Where a photo belongs it says
 // src="photo:<id>", so the photos can be added one at a time (see makeCopy.js).
@@ -106,12 +86,10 @@ export const copyPage = ({
       : line('p', 'This photo could not be found.', 'small');
   };
   const memoryItem = m => {
-    const date = m.date?.length > 4 ? shortDate(m.date) : ''; // the year is above
-    const about = line('p', m.text) + details([date, m.place]);
     const photo = picture(m.photoId, firstLine(m.text).title || 'A photo');
     return m.photoId && hasPhoto(m.photoId)
-      ? `<figure>${photo}<figcaption>${about}</figcaption></figure>`
-      : `<figure class="note">${photo}${about}</figure>`;
+      ? `<figure>${photo}<figcaption>${about(m)}</figcaption></figure>`
+      : `<figure class="note">${photo}${about(m)}</figure>`;
   };
   const pages = people.map((person, i) => {
     const theirs = list =>
